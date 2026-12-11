@@ -18,6 +18,7 @@ const steps = [
         <a href={SITE.downloadUrl} download class="btn btn-primary btn-lg"><Icon name="download" size={20} /> Download for Windows</a>
         <p class="dl-meta">{META_LINE}</p>
         <p class="cta-note">Free · No account · Works offline</p>
+        <p class="cta-web">No Windows PC? <a href={SITE.webUrl} target="_blank" rel="noopener">Open the web app at {SITE.webHost}</a></p>
       </div>
       <ol class="steps">
         {steps.map((s) => (
@@ -33,6 +34,8 @@ const steps = [
   .cta-card { position: relative; text-align: center; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.2rem, 4vw, 3rem); border-radius: 32px; background: linear-gradient(160deg, rgba(var(--primary-rgb), 0.16), var(--card-bg) 55%); border: 1px solid rgba(var(--primary-rgb), 0.3); box-shadow: var(--glass-shadow); }
   .cta-actions { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; margin: 2.2rem 0 2.8rem; }
   .cta-note { font-size: 0.9rem; color: var(--text-muted); }
+  .cta-web { font-size: 0.95rem; color: var(--text-muted); }
+  .cta-web a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: left; max-width: 860px; margin: 0 auto; counter-reset: s; }
   .steps li { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1rem 1.1rem; border-radius: var(--radius-lg); background: rgba(var(--ink-rgb), 0.04); border: 1px solid var(--border-color); }
   .step-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-heading); font-weight: 700; color: #fff; background: var(--accent-grad); }

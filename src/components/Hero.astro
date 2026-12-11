@@ -33,11 +33,11 @@ const trust = ["Offline-first", "No account needed", "Free", "Diary encrypted"];
         <a href={SITE.downloadUrl} download class="btn btn-primary btn-lg">
           <Icon name="download" size={20} /> Download for Windows
         </a>
-        <a href="#day" class="btn btn-secondary btn-lg">Walk through a day</a>
+        <a href={SITE.webUrl} target="_blank" rel="noopener" class="btn btn-secondary btn-lg"><Icon name="globe" size={20} /> Try it in your browser</a>
       </div>
       <p class="dl-meta reveal" style="--d:.22s">{META_LINE}</p>
       <p class="os-note dl-meta" id="os-note" hidden>
-        Windows only for now. Android is on the way.
+        The Windows app is not for this device, but the <a href={SITE.webUrl} target="_blank" rel="noopener">web app</a> runs right in your browser.
       </p>
 
       <ul class="trust reveal" style="--d:.26s">

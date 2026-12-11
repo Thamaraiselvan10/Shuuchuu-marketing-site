@@ -1,9 +1,11 @@
 ---
 import Wordmark from "./Wordmark.astro";
+import { SITE } from "../data/site";
 const footerLinks = {
   product: [
     { label: "Features", href: "#features" },
-    { label: "Download", href: "#download" },
+    { label: "Download for Windows", href: "#download" },
+    { label: "Web app", href: SITE.webUrl },
     { label: "Roadmap", href: "#roadmap" },
     { label: "FAQ", href: "#faq" },
   ],

@@ -9,7 +9,9 @@ export const SITE = {
   downloadUrl: "/Shuuchuu-Setup.exe",
   price: "Free",
   email: "thamaraiselvanvcb@gmail.com",
-  url: "https://shuuchuu.app",
+  url: "https://shuuchuu.com",
+  webUrl: "https://shuuchuu.online",
+  webHost: "shuuchuu.online",
 };
 
 export const META_LINE = `${SITE.versionShort} · ${SITE.sizeMB} MB · ${SITE.os} · ${SITE.price}`;

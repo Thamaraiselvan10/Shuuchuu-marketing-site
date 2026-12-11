@@ -6,6 +6,7 @@ import { SITE } from "../data/site";
 
 const navLinks = [
   { href: "#features", label: "Features" },
+  { href: "#web", label: "Web app" },
   { href: "#day", label: "A day" },
   { href: "#rewards", label: "Rewards" },
   { href: "#privacy", label: "Privacy" },
@@ -33,6 +34,7 @@ const navLinks = [
         <Icon name="sun" class="icon-sun" />
         <Icon name="moon" class="icon-moon" />
       </button>
+      <a href={SITE.webUrl} target="_blank" rel="noopener" class="btn btn-secondary btn-sm navbar-web">Try on web</a>
       <a href={SITE.downloadUrl} download class="btn btn-primary btn-sm navbar-cta">
         <Icon name="download" size={16} /> Download
       </a>
@@ -48,6 +50,11 @@ const navLinks = [
       {navLinks.map((l) => (
         <li><a href={l.href} class="mobile-link">{l.label}</a></li>
       ))}
+      <li>
+        <a href={SITE.webUrl} target="_blank" rel="noopener" class="btn btn-secondary mobile-dl">
+          <Icon name="globe" size={18} /> Try it in your browser
+        </a>
+      </li>
       <li>
         <a href={SITE.downloadUrl} download class="btn btn-primary mobile-dl">
           <Icon name="download" size={18} /> Download for Windows
@@ -101,7 +108,7 @@ const navLinks = [
   .mobile-dl { width: 100%; margin-top: 0.75rem; }
 
   @media (max-width: 860px) {
-    .navbar-links, .navbar-cta { display: none; }
+    .navbar-links, .navbar-cta, .navbar-web { display: none; }
     .mobile-menu-btn { display: flex; }
   }
   @media (min-width: 861px) { .mobile-menu { display: none !important; } }
