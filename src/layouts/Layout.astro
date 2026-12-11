@@ -77,10 +77,10 @@ const jsonLd = {
         }
         var theme = read("theme") === "light" ? "light" : "dark";
         applyTheme(theme);
-        applyAccent(read("accent") || "shuuchuu");
+        applyAccent(read("accent") || "shuuchuu-ember");
         window.shuuchuu = {
           accents: ACCENTS,
-          getAccent: function () { return d.getAttribute("data-accent") || "shuuchuu"; },
+          getAccent: function () { return d.getAttribute("data-accent") || "shuuchuu-ember"; },
           setAccent: function (id) {
             var a = applyAccent(id);
             write("accent", a.id);
