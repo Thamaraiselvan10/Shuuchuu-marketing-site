@@ -1,0 +1,70 @@
+---
+import { ACCENTS } from "../data/themes";
+---
+<div class="accent-picker" data-accent-picker>
+  <button class="ap-toggle" type="button" aria-label="Choose accent colour" aria-expanded="false" aria-controls="accent-pop" data-accent-toggle>
+    <span class="ap-dot"></span>
+  </button>
+  <div class="ap-pop" id="accent-pop" role="radiogroup" aria-label="Accent theme" hidden>
+    <p class="ap-title">Accent theme: <strong data-accent-name>Shuuchuu Blue</strong></p>
+    <div class="ap-grid">
+      {ACCENTS.map((a) => (
+        <button type="button" role="radio" aria-checked="false" aria-label={a.name} title={a.name}
+          class="ap-sw" data-accent-id={a.id}
+          style={`--c1:${a.primary};--c2:${a.secondary}`}></button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .accent-picker { position: relative; }
+  .ap-toggle {
+    width: 40px; height: 40px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    transition: background var(--transition-fast);
+  }
+  .ap-toggle:hover { background: var(--nav-hover-bg); }
+  .ap-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: conic-gradient(from 200deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+    box-shadow: 0 0 0 2px var(--bg-gradient), 0 0 0 3.5px rgba(var(--ink-rgb), 0.25);
+  }
+  .ap-pop {
+    position: absolute; right: 0; top: calc(100% + 12px); width: 244px; padding: 1rem;
+    background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+    box-shadow: 0 18px 50px rgba(var(--shadow-rgb), 0.45);
+    animation: fadeInUp 0.25s var(--ease-out);
+  }
+  .ap-pop[hidden] { display: none; }
+  .ap-title { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+  .ap-title strong { color: var(--text-color); font-weight: 600; }
+  .ap-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; }
+  .ap-sw {
+    aspect-ratio: 1; border-radius: 50%;
+    background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .ap-sw:hover { transform: scale(1.12); }
+  .ap-sw.is-on { box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 4px var(--c1); }
+  @media (max-width: 480px) { .ap-pop { position: fixed; right: 12px; left: 12px; width: auto; top: calc(var(--nav-h) + 8px); } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-accent-picker]");
+  const btn = root?.querySelector<HTMLButtonElement>("[data-accent-toggle]");
+  const pop = root?.querySelector<HTMLElement>(".ap-pop");
+  const set = (open: boolean) => {
+    if (!btn || !pop) return;
+    pop.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn?.addEventListener("click", () => set(Boolean(pop?.hidden)));
+  document.addEventListener("click", (e) => {
+    if (root && !root.contains(e.target as Node)) set(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pop && !pop.hidden) { set(false); btn?.focus(); }
+  });
+</script>

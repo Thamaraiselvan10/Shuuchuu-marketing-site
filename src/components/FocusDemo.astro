@@ -1,0 +1,155 @@
+---
+import Hourglass from "./Hourglass.astro";
+import Icon from "./Icon.astro";
+const presets = [15, 25, 45, 60, 90];
+---
+<div class="mk fd" id="focus-demo">
+  <div class="m-win w44fd">
+    <div class="m-bar"><i></i><i></i><i></i><span>Focus Time</span></div>
+    <div class="m-body">
+      <div class="m-row m-between">
+        <div class="seg"><span class="on">Focus</span><span>Short break</span><span>Long break</span></div>
+        <span class="m-tag a" title="Time runs faster here so you can try it">Demo speed: 1 s = 1 min</span>
+      </div>
+      <div class="fd-stage">
+        <div class="fd-dial" id="fd-dial" role="slider" tabindex="0" aria-label="Session length in minutes. Drag the ring or use the arrow keys" aria-valuemin="5" aria-valuemax="120" aria-valuenow="25" aria-valuetext="25 minutes">
+          <Hourglass id="hg-demo" p={1} handle />
+        </div>
+        <div class="fd-side">
+          <div class="m-col m-g1">
+            <span class="m-up" id="fd-status">Set your time</span>
+            <span class="fd-clock" id="fd-clock" aria-live="off">25:00</span>
+            <div class="m-card flat m-row m-g1 fd-task"><span class="m-dotc"></span><span class="m-sm m-b">Prepare the demo</span><span class="m-tag">est. 25m</span></div>
+          </div>
+          <div class="fd-presets" id="fd-presets">
+            {presets.map((m) => <button type="button" class="fd-pre" data-m={m}>{m}</button>)}
+          </div>
+          <div class="m-row m-g1">
+            <button type="button" class="fd-go" id="fd-go"><Icon name="play" size={14} /> <span id="fd-go-t">Start</span></button>
+            <button type="button" class="fd-reset" id="fd-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+      <p class="m-xs m-mut fd-hint" id="fd-hint">Drag the ring, tap a preset, or use the arrow keys. Sand always starts full.</p>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .fd .m-win { font-size: calc(100cqw / 46); user-select: none; }
+  .fd .m-win * { -webkit-tap-highlight-color: transparent; }
+  .seg { display: inline-flex; background: rgba(var(--ink-rgb), 0.07); border-radius: 0.7em; padding: 0.25em; font-size: 0.85em; }
+  .seg span { padding: 0.3em 0.9em; border-radius: 0.5em; color: var(--text-muted); }
+  .seg .on { background: var(--primary-color); color: #fff; font-weight: 600; }
+  .fd-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.6em; align-items: center; }
+  .fd-dial { width: 100%; max-width: 15em; margin: 0 auto; touch-action: none; border-radius: 50%; cursor: pointer; }
+  .fd-dial:focus-visible { outline-offset: 6px; border-radius: 50%; }
+  .fd-dial.run { cursor: default; }
+  .fd-dial.run .hg-handle { display: none; }
+  .fd-side { display: flex; flex-direction: column; gap: 1em; }
+  .fd-clock { font-family: var(--font-mono); font-size: 3.1em; font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .fd-presets { display: flex; flex-wrap: wrap; gap: 0.4em; }
+  .fd-pre { min-width: 2.7em; padding: 0.4em 0.7em; border-radius: 0.6em; font-size: 0.9em; font-weight: 600; background: rgba(var(--ink-rgb), 0.07); color: var(--text-muted); transition: all 0.15s; }
+  .fd-pre:hover { color: var(--text-color); }
+  .fd-pre.on { background: rgba(var(--primary-rgb), 0.2); color: var(--accent-text); box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb), 0.5); }
+  .fd-go, .fd-reset { display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; padding: 0.65em 1.3em; border-radius: 0.75em; font-size: 0.95em; font-weight: 600; transition: transform 0.15s, box-shadow 0.15s; }
+  .fd-go { background: var(--accent-grad); color: #fff; box-shadow: 0 0.4em 1.2em rgba(var(--primary-rgb), 0.35); }
+  .fd-go:hover { transform: translateY(-1px); }
+  .fd-reset { background: rgba(var(--ink-rgb), 0.07); color: var(--text-color); }
+  .fd-done .fd-clock { color: var(--success-green); }
+  @container (max-width: 400px) { .fd .m-win { font-size: calc(100cqw / 36); } .fd-stage { grid-template-columns: 1fr; } .fd-dial { max-width: 11em; } }
+</style>
+
+<script>
+  const root = document.getElementById("focus-demo");
+  if (root) {
+    const dial = root.querySelector<HTMLElement>("#fd-dial")!;
+    const svg = dial.querySelector<SVGSVGElement>("svg")!;
+    const handle = svg.querySelector<SVGCircleElement>("[data-handle]")!;
+    const clock = root.querySelector<HTMLElement>("#fd-clock")!;
+    const status = root.querySelector<HTMLElement>("#fd-status")!;
+    const goT = root.querySelector<HTMLElement>("#fd-go-t")!;
+    const hint = root.querySelector<HTMLElement>("#fd-hint")!;
+    const pres = root.querySelectorAll<HTMLButtonElement>(".fd-pre");
+    const MIN = 5, MAX = 120;
+    let mins = 25, state: "setup" | "run" | "pause" | "done" = "setup";
+    let remaining = 0; // demo seconds
+    let raf = 0, last = 0;
+    const SPEED = 60; // 1 real second = 1 demo minute
+
+    const fmt = (s: number) => {
+      const t = Math.max(0, Math.ceil(s));
+      const m = Math.floor(t / 60), x = t % 60;
+      return `${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`;
+    };
+    const place = (frac: number) => {
+      const a = frac * Math.PI * 2;
+      handle.setAttribute("cx", (100 + 90 * Math.sin(a)).toFixed(2));
+      handle.setAttribute("cy", (100 - 90 * Math.cos(a)).toFixed(2));
+    };
+    const render = () => {
+      if (state === "setup") {
+        svg.style.setProperty("--p", "1");
+        svg.style.setProperty("--r", String(mins / MAX));
+        place(mins / MAX);
+        clock.textContent = fmt(mins * 60);
+      } else {
+        const p = Math.max(0, remaining / (mins * 60));
+        svg.style.setProperty("--p", p.toFixed(4));
+        svg.style.setProperty("--r", p.toFixed(4));
+        clock.textContent = fmt(remaining);
+      }
+      dial.setAttribute("aria-valuenow", String(mins));
+      dial.setAttribute("aria-valuetext", `${mins} minutes`);
+      pres.forEach((b) => b.classList.toggle("on", Number(b.dataset.m) === mins && state === "setup"));
+      dial.classList.toggle("run", state !== "setup");
+      svg.classList.toggle("hg-run", state === "run");
+      root.classList.toggle("fd-done", state === "done");
+      status.textContent = { setup: "Set your time", run: "Focusing", pause: "Paused", done: "Session complete" }[state];
+      goT.textContent = { setup: "Start", run: "Pause", pause: "Resume", done: "Another session" }[state];
+      hint.textContent = state === "done"
+        ? "Nice. In the app you would see a calm session-end card and a gentle prompt to rest your eyes."
+        : "Drag the ring, tap a preset, or use the arrow keys. Sand always starts full.";
+    };
+    const setMins = (m: number) => { mins = Math.min(MAX, Math.max(MIN, Math.round(m))); render(); };
+
+    const fromPointer = (e: PointerEvent) => {
+      const r = svg.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      let ang = Math.atan2(dx, -dy); if (ang < 0) ang += Math.PI * 2;
+      setMins((ang / (Math.PI * 2)) * MAX);
+    };
+    let dragging = false;
+    dial.addEventListener("pointerdown", (e) => {
+      if (state !== "setup") return;
+      dragging = true; dial.setPointerCapture(e.pointerId); fromPointer(e); dial.focus({ preventScroll: true });
+    });
+    dial.addEventListener("pointermove", (e) => { if (dragging) fromPointer(e); });
+    const stop = () => { dragging = false; };
+    dial.addEventListener("pointerup", stop); dial.addEventListener("pointercancel", stop);
+    dial.addEventListener("keydown", (e) => {
+      if (state !== "setup") return;
+      const big = e.shiftKey ? 5 : 1;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setMins(mins + big); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setMins(mins - big); }
+    });
+    pres.forEach((b) => b.addEventListener("click", () => { reset(); setMins(Number(b.dataset.m)); }));
+
+    const tick = (t: number) => {
+      if (state !== "run") return;
+      remaining -= ((t - last) / 1000) * SPEED; last = t;
+      if (remaining <= 0) { remaining = 0; state = "done"; render(); return; }
+      render(); raf = requestAnimationFrame(tick);
+    };
+    const reset = () => { cancelAnimationFrame(raf); state = "setup"; render(); };
+    root.querySelector("#fd-go")!.addEventListener("click", () => {
+      if (state === "setup") { remaining = mins * 60; state = "run"; last = performance.now(); raf = requestAnimationFrame(tick); }
+      else if (state === "run") { state = "pause"; cancelAnimationFrame(raf); }
+      else if (state === "pause") { state = "run"; last = performance.now(); raf = requestAnimationFrame(tick); }
+      else reset();
+      render();
+    });
+    root.querySelector("#fd-reset")!.addEventListener("click", reset);
+    render();
+  }
+</script>

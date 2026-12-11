@@ -1,93 +1,144 @@
 ---
+import "../styles/global.css";
+import "../styles/mockups.css";
+import { ACCENTS } from "../data/themes";
+import { SITE } from "../data/site";
+
 export interface Props {
   title?: string;
   description?: string;
 }
 
 const {
-  title = "Shuuchuu - Master Your Focus",
-  description = "The all-in-one workspace that combines tasks, habits, and deep focus into a seamless flow. Stop juggling apps and start achieving.",
+  title = "Shuuchuu: a calm, all-in-one focus workspace for Windows",
+  description = "Tasks, goals, habits, notes, a private diary and deep focus in one calm, offline Windows app. Free, no account needed.",
 } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Shuuchuu",
+  operatingSystem: "Windows 10, Windows 11",
+  applicationCategory: "ProductivityApplication",
+  softwareVersion: SITE.version,
+  description,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#1e1e1e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/app-icon.png" />
-
-    <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:site_name" content="Shuuchuu" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Applies saved theme + accent before first paint (no flash) and exposes the tiny runtime API. -->
+    <script is:inline define:vars={{ ACCENTS }}>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        function hexRgb(h) {
+          var n = parseInt(h.slice(1), 16);
+          return ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255);
+        }
+        function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        function applyTheme(t) {
+          d.setAttribute("data-theme", t);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "light" ? "#f6f7f9" : "#1e1e1e");
+        }
+        function applyAccent(id) {
+          var a = ACCENTS.find(function (x) { return x.id === id; }) || ACCENTS[0];
+          var s = d.style;
+          s.setProperty("--primary-color", a.primary);
+          s.setProperty("--secondary-color", a.secondary);
+          s.setProperty("--primary-rgb", hexRgb(a.primary));
+          s.setProperty("--secondary-rgb", hexRgb(a.secondary));
+          d.setAttribute("data-accent", a.id);
+          return a;
+        }
+        var theme = read("theme") === "light" ? "light" : "dark";
+        applyTheme(theme);
+        applyAccent(read("accent") || "shuuchuu");
+        window.shuuchuu = {
+          accents: ACCENTS,
+          getAccent: function () { return d.getAttribute("data-accent") || "shuuchuu"; },
+          setAccent: function (id) {
+            var a = applyAccent(id);
+            write("accent", a.id);
+            window.dispatchEvent(new CustomEvent("accentchange", { detail: a }));
+          },
+          toggleTheme: function () {
+            var t = d.getAttribute("data-theme") === "light" ? "dark" : "light";
+            applyTheme(t);
+            write("theme", t);
+          },
+        };
+      })();
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <slot />
 
     <script>
-      // Theme toggle functionality
-      const getTheme = () => {
-        if (
-          typeof localStorage !== "undefined" &&
-          localStorage.getItem("theme")
-        ) {
-          return localStorage.getItem("theme");
-        }
-        return "dark";
+      // Accent picker wiring (any element with data-accent-id) + scroll reveal.
+      const api = () => (window as any).shuuchuu;
+
+      const syncAccent = () => {
+        const id = api().getAccent();
+        const acc = api().accents.find((a: any) => a.id === id);
+        document.querySelectorAll<HTMLElement>("[data-accent-id]").forEach((el) => {
+          const on = el.dataset.accentId === id;
+          el.classList.toggle("is-on", on);
+          el.setAttribute("aria-checked", String(on));
+        });
+        document.querySelectorAll<HTMLElement>("[data-accent-name]").forEach((el) => (el.textContent = acc?.name ?? ""));
+        document.querySelectorAll<HTMLElement>("[data-accent-vibe]").forEach((el) => (el.textContent = acc?.vibe ?? ""));
       };
 
-      const setTheme = (theme: string) => {
-        document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
-      };
+      document.addEventListener("click", (e) => {
+        const t = (e.target as HTMLElement).closest<HTMLElement>("[data-accent-id]");
+        if (t) api().setAccent(t.dataset.accentId);
+      });
+      window.addEventListener("accentchange", syncAccent);
+      syncAccent();
 
-      // Initialize theme
-      setTheme(getTheme() || "dark");
-
-      // Expose toggle function globally
-      (window as any).toggleTheme = () => {
-        const currentTheme = getTheme();
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
-        setTheme(newTheme);
-      };
-
-      // Scroll reveal functionality
-      const revealElements = document.querySelectorAll(".reveal");
-
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("active");
-              // Optional: Stop observing once revealed
-              // revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          root: null,
-          threshold: 0.15, // Trigger when 15% visible
-          rootMargin: "0px 0px -50px 0px", // Offset slightly so it doesn't trigger *immediately* at the very bottom
-        },
-      );
-
-      revealElements.forEach((el) => revealObserver.observe(el));
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("active"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add("active");
+                io.unobserve(en.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+        );
+        els.forEach((el) => io.observe(el));
+      }
     </script>
   </body>
 </html>
-
-<style is:global>
-  @import "../styles/global.css";
-</style>

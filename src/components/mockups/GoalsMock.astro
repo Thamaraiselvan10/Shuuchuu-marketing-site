@@ -1,0 +1,42 @@
+---
+import Icon from "../Icon.astro";
+---
+<div class="mk"><div class="m-win" aria-hidden="true">
+  <div class="m-bar"><i></i><i></i><i></i><span>Goals</span></div>
+  <div class="gcover">
+    <svg viewBox="0 0 440 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--primary-color)" stop-opacity=".55"/><stop offset="1" stop-color="var(--secondary-color)" stop-opacity=".18"/></linearGradient></defs>
+      <rect width="440" height="130" fill="url(#gsky)"/>
+      <circle cx="330" cy="46" r="20" fill="var(--secondary-color)" opacity=".85"/>
+      <path d="M0 100 L70 56 L120 90 L190 38 L270 98 L340 66 L440 104 V130 H0Z" fill="var(--primary-color)" opacity=".45"/>
+      <path d="M0 118 L90 82 L170 112 L260 78 L350 114 L440 92 V130 H0Z" fill="var(--bg-gradient)" opacity=".9"/>
+    </svg>
+    <div class="gtitle"><span class="m-h m-lg">Launch the portfolio</span><span class="m-tag g">Active</span></div>
+  </div>
+  <div class="m-body">
+    <div class="m-row m-between"><span class="m-sm m-mut">Pace forecast</span><span class="m-tag g">On pace · done by Jun 28</span></div>
+    <div class="journey">
+      <svg viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10 50 C80 50 90 14 160 20 S250 56 300 30 S370 10 392 18" fill="none" stroke="rgba(var(--ink-rgb),.22)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <path d="M10 50 C80 50 90 14 160 20 S210 44 235 40" fill="none" stroke="var(--primary-color)" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="10" cy="50" r="6" fill="var(--primary-color)"/><circle cx="160" cy="20" r="6" fill="var(--primary-color)"/>
+        <circle cx="235" cy="40" r="8" fill="var(--bg-gradient)" stroke="var(--primary-color)" stroke-width="3"/>
+        <circle cx="300" cy="30" r="6" fill="var(--bg-gradient)" stroke="rgba(var(--ink-rgb),.35)" stroke-width="2.5"/>
+        <path d="M392 18v-14l12 5-12 5" fill="var(--secondary-color)"/><path d="M392 18V4" stroke="var(--secondary-color)" stroke-width="2.5"/>
+      </svg>
+      <div class="m-row m-between m-xs m-mut"><span>Design</span><span>Build</span><span>Polish</span><span>Launch</span></div>
+    </div>
+    <div class="m-card flat m-col">
+      <span class="m-up">Milestone: Build</span>
+      <div class="m-row"><span class="m-ring on"></span><span class="m-sm m-mut">Pick the stack</span></div>
+      <div class="m-row m-between"><div class="m-row"><span class="m-ring"></span><span class="m-sm">Sketch the home page layout</span></div><span class="m-btn"><Icon name="arrow" size={12} /> Send to Tasks</span></div>
+    </div>
+    <div class="m-row m-g1"><span class="m-tag p">Active</span><span class="m-tag">Someday</span><span class="m-tag">Achieved</span></div>
+  </div>
+</div></div>
+<style is:global>
+  .gcover { position: relative; height: 8.5em; }
+  .gcover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gtitle { position: absolute; left: 1.2em; right: 1.2em; bottom: 0.9em; display: flex; justify-content: space-between; align-items: flex-end; }
+  .journey svg { width: 100%; height: 4.4em; display: block; }
+</style>

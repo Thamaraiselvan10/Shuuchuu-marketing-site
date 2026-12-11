@@ -1,0 +1,41 @@
+---
+import Icon from "./Icon.astro";
+const items = [
+  { icon: "sparkle", t: "A local AI assistant", d: "An assistant that runs on your PC and can act inside the app: add tasks, plan your day, find your notes." },
+  { icon: "list", t: "An intelligent task assistant", d: "Describe a task in a sentence and get a plan with subtasks." },
+  { icon: "mic", t: "A voice assistant", d: "Speak to Shuuchuu hands-free while you work." },
+  { icon: "puzzle", t: "Extensions", d: "Persona add-ons, such as a gym pack, that bring their own habits and routines." },
+  { icon: "phone", t: "Android", d: "Shuuchuu in your pocket. Windows comes first, Android is planned." },
+];
+---
+<section class="section section-alt roadmap" id="roadmap">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Roadmap</span>
+      <h2 class="section-title">On the <span class="text-gradient">workbench.</span></h2>
+      <p class="section-subtitle">None of this is in the beta yet. It is what gets built next.</p>
+    </div>
+    <div class="rm-grid">
+      {items.map((it, i) => (
+        <article class="rm-card reveal" style={`--d:${(i % 3) * 0.07}s`}>
+          <div class="rm-top"><span class="rm-ico"><Icon name={it.icon} size={22} /></span><span class="pill-soon">In progress</span></div>
+          <h3>{it.t}</h3>
+          <p>{it.d}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rm-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .rm-card { grid-column: span 2; padding: 1.6rem; border-radius: var(--radius-xl); border: 1.5px dashed rgba(var(--ink-rgb), 0.2); background: rgba(var(--ink-rgb), 0.02); transition: border-color var(--transition-smooth); }
+  .rm-card:nth-child(4) { grid-column: 2 / span 2; } .rm-card:nth-child(5) { grid-column: 4 / span 2; }
+  .rm-card:hover { border-color: rgba(var(--primary-rgb), 0.6); }
+  .rm-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+  .rm-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; color: var(--accent-text); background: rgba(var(--primary-rgb), 0.12); }
+  .rm-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .rm-card p { color: var(--text-muted); font-size: 0.92rem; }
+  @media (max-width: 960px) { .rm-grid { grid-template-columns: repeat(2, 1fr); } .rm-card, .rm-card:nth-child(4), .rm-card:nth-child(5) { grid-column: auto; } }
+  @media (max-width: 560px) { .rm-grid { grid-template-columns: 1fr; } }
+</style>

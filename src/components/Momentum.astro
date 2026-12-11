@@ -1,0 +1,203 @@
+---
+import Icon from "./Icon.astro";
+
+// ---- tiny isometric helpers (2:1 projection) ----
+const K = 14;
+const O = { x: 150, y: 66 };
+const P = (gx: number, gy: number, z = 0) => `${(O.x + (gx - gy) * 2 * K).toFixed(1)},${(O.y + (gx + gy) * K - z).toFixed(1)}`;
+const box = (gx: number, gy: number, sx: number, sy: number, h: number, c: string, z = 0) => {
+  const top = [P(gx, gy, z + h), P(gx + sx, gy, z + h), P(gx + sx, gy + sy, z + h), P(gx, gy + sy, z + h)].join(" ");
+  const left = [P(gx, gy + sy, z + h), P(gx + sx, gy + sy, z + h), P(gx + sx, gy + sy, z), P(gx, gy + sy, z)].join(" ");
+  const right = [P(gx + sx, gy, z + h), P(gx + sx, gy + sy, z + h), P(gx + sx, gy + sy, z), P(gx + sx, gy, z)].join(" ");
+  return { top, left, right, c };
+};
+const pt = (gx: number, gy: number, z = 0) => P(gx, gy, z).split(",").map(Number);
+
+// Garden: slab + plants
+const slab = box(0, 0, 4, 4, 10, "#5fae6b");
+const soil = [[0.5, 0.5], [1.5, 0.5], [2.5, 1.5], [1.5, 2.5], [3, 3], [0.6, 2.7]];
+const plants = [
+  { at: pt(0.5, 0.5, 10), kind: "sunflower" }, { at: pt(2.5, 0.8, 10), kind: "daisy" },
+  { at: pt(1.5, 1.8, 10), kind: "sprout" }, { at: pt(3.2, 2.6, 10), kind: "daisy" }, { at: pt(0.8, 3.1, 10), kind: "sunflower" },
+];
+const vase = pt(2.3, 3.2, 10);
+
+// Room: floor + walls + furniture
+const floor = box(0, 0, 4, 4, 6, "#c9a77c");
+const furniture = [
+  box(0.3, 0.3, 2.2, 1, 12, "#6f86d6", 6), // sofa
+  box(0.3, 0.3, 2.2, 0.35, 26, "#5b72c4", 6), // sofa back
+  box(2.9, 0.4, 0.9, 1.4, 9, "#d08a5b", 6), // table
+  box(0.6, 2.6, 1.2, 1.1, 6, "#8fc07a", 6), // rug-ish plant box
+  box(3.0, 2.8, 0.6, 0.6, 22, "#e0b35a", 6), // lamp base
+];
+
+const badges = [
+  { name: "Into the Zone", icon: "hourglass", rarity: "Common", cls: "c", prog: 100 },
+  { name: "Welcome Back", icon: "flame", rarity: "Rare", cls: "u", prog: 100 },
+  { name: "Automatic", icon: "sun", rarity: "Epic", cls: "r", prog: 100 },
+  { name: "The Hundred", icon: "trophy", rarity: "Legendary", cls: "e", prog: 62 },
+];
+---
+<section class="section section-alt rewards" id="rewards">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Momentum</span>
+      <h2 class="section-title">Small wins, <span class="text-gradient">honestly counted.</span></h2>
+      <p class="section-subtitle">Coins and badges come only from work you actually did. A fair daily cap, no grinding, and an off switch if you would rather not play.</p>
+    </div>
+
+    <div class="bento">
+      <article class="b-card level reveal">
+        <span class="b-label"><Icon name="zap" size={14} /> Level and XP</span>
+        <div class="xp" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(var(--ink-rgb),.1)" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#xpg)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="34" transform="rotate(-90 60 60)"/><defs><linearGradient id="xpg"><stop offset="0" stop-color="var(--primary-color)"/><stop offset="1" stop-color="var(--secondary-color)"/></linearGradient></defs></svg>
+          <span class="xp-n"><small>Level</small>7</span>
+        </div>
+        <p>Every focus session, finished task and kept habit earns XP. Watch the ring fill.</p>
+      </article>
+
+      <article class="b-card coins reveal" style="--d:.06s">
+        <span class="b-label"><Icon name="coin" size={14} /> Coins, with a fair cap</span>
+        <div class="coin-meter" aria-hidden="true">
+          <div class="cm-top"><span class="cm-n">38</span><span class="cm-of">of 60 today</span></div>
+          <div class="m-track"><div class="m-fill" style="--w:63%"></div></div>
+        </div>
+        <p>Coins are capped at <strong>60 a day</strong>, so there is nothing to grind. After the cap, your work still earns XP and badges.</p>
+      </article>
+
+      <article class="b-card streak reveal" style="--d:.12s">
+        <span class="b-label"><Icon name="flame" size={14} /> A streak that bends</span>
+        <div class="flame" aria-hidden="true"><Icon name="flame" size={44} /><span>12</span></div>
+        <p>Streak freezes cover a missed day automatically. If you do drift, you get a gentle welcome back, never a scolding.</p>
+      </article>
+
+      <article class="b-card quests reveal" style="--d:.18s">
+        <span class="b-label"><Icon name="flag" size={14} /> Quests and missions</span>
+        <ul class="q-list" aria-hidden="true">
+          <li><span class="m-ring on"></span> Focus for 25 minutes</li>
+          <li><span class="m-ring"></span> Finish 3 tasks</li>
+          <li><span class="m-ring"></span> Tick one habit</li>
+        </ul>
+        <p>About <strong>20 daily quests</strong> and <strong>9 weekly missions</strong>, all built from things you already do.</p>
+      </article>
+    </div>
+
+    <div class="badge-block reveal">
+      <div class="bb-head">
+        <h3><Icon name="trophy" size={20} /> 55 collectible badges in 9 groups</h3>
+        <p>Collect them for showing up. Each card shows your progress, and rarer ones glow.</p>
+      </div>
+      <ul class="badges" aria-hidden="true">
+        {badges.map((b) => (
+          <li class={`badge ${b.cls}`}>
+            <span class="bd-ico"><Icon name={b.icon} size={26} /></span>
+            <span class="bd-name">{b.name}</span>
+            <span class="bd-r">{b.rarity}</span>
+            <span class="m-track"><span class="m-fill" style={`--w:${b.prog}%`}></span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="games">
+      <article class="game reveal">
+        <div class="game-art" aria-hidden="true">
+          <svg viewBox="0 0 300 210">
+            <ellipse cx="150" cy="188" rx="118" ry="14" fill="rgba(0,0,0,.22)"/>
+            <g class="iso" style={`--c:${slab.c}`}><polygon class="l" points={slab.left}/><polygon class="r" points={slab.right}/><polygon class="t" points={slab.top}/></g>
+            {soil.map((s) => <ellipse cx={pt(s[0], s[1], 10)[0]} cy={pt(s[0], s[1], 10)[1] + 1} rx="9" ry="4.5" fill="#6b4a32" opacity=".75"/>)}
+            <circle cx="248" cy="34" r="20" fill="#ffd36b" opacity=".9" class="sun"/>
+            <circle cx="248" cy="34" r="34" fill="#ffd36b" opacity=".18"/>
+            {plants.map((p) => (
+              <g transform={`translate(${p.at[0]} ${p.at[1]})`}>
+                <path d="M0 0V-22" stroke="#3f8a4c" stroke-width="3" stroke-linecap="round"/>
+                {p.kind === "sprout" && <><path d="M0 -14C-12 -16 -14 -26 -12 -28 -4 -26 0 -20 0 -14Z" fill="#6fcf7f"/><path d="M0 -18C10 -20 12 -30 10 -32 3 -30 0 -24 0 -18Z" fill="#59b96a"/></>}
+                {p.kind === "daisy" && <g transform="translate(0 -26)">{[0, 72, 144, 216, 288].map((a) => <ellipse cx="0" cy="-6" rx="3.6" ry="6" fill="#fff" transform={`rotate(${a})`}/>)}<circle r="3.8" fill="#f4b73c"/></g>}
+                {p.kind === "sunflower" && <g transform="translate(0 -30)">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <ellipse cx="0" cy="-8" rx="3.4" ry="7" fill="#f7c53b" transform={`rotate(${a})`}/>)}<circle r="5.4" fill="#7a4a24"/></g>}
+              </g>
+            ))}
+            <g transform={`translate(${vase[0]} ${vase[1]})`}><path d="M-8 0C-10 -8 -6 -14 -4 -16h8c2 2 6 8 4 16z" fill="#c0674a"/><path d="M0 -16V-30M0 -24L-6 -32M0 -22L7 -30" stroke="#3f8a4c" stroke-width="2" stroke-linecap="round"/><circle cx="-6" cy="-33" r="3.4" fill="#f08cb0"/><circle cx="7" cy="-31" r="3.4" fill="#ffd36b"/><circle cx="0" cy="-31" r="3.4" fill="#fff"/></g>
+            <g class="thirst" transform={`translate(${plants[2].at[0] + 14} ${plants[2].at[1] - 40})`}><rect x="-14" y="-10" width="28" height="18" rx="9" fill="var(--card-bg)" stroke="rgba(var(--ink-rgb),.25)"/><path d="M0 -6c3 4 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 4-7z" fill="#5aa9e6"/></g>
+          </svg>
+        </div>
+        <div class="game-body">
+          <span class="chip">Cozy game</span>
+          <h3>Cozy Garden</h3>
+          <p>Spend a few coins on seeds and tend a small plot. Plants get thirsty after about 5 hours but <strong>never die</strong>. Focus sessions bring sunshine, and you can pick flowers into a vase.</p>
+        </div>
+      </article>
+
+      <article class="game reveal" style="--d:.08s">
+        <div class="game-art" aria-hidden="true">
+          <svg viewBox="0 0 300 210">
+            <ellipse cx="150" cy="190" rx="118" ry="14" fill="rgba(0,0,0,.22)"/>
+            <g class="iso" style="--c:#e9e1d4"><polygon class="l" points={[P(0,0,64),P(0,4,64),P(0,4,6),P(0,0,6)].join(" ")}/></g>
+            <g class="iso" style="--c:#d8cfc0"><polygon class="r" points={[P(0,0,64),P(4,0,64),P(4,0,6),P(0,0,6)].join(" ")}/></g>
+            <g class="iso" style={`--c:${floor.c}`}><polygon class="l" points={floor.left}/><polygon class="r" points={floor.right}/><polygon class="t" points={floor.top}/></g>
+            {[1, 2, 3].map((i) => <path d={`M${P(i, 0, 6)}L${P(i, 4, 6)}M${P(0, i, 6)}L${P(4, i, 6)}`} stroke="rgba(0,0,0,.1)" stroke-width="1" fill="none"/>)}
+            {furniture.map((f) => <g class="iso" style={`--c:${f.c}`}><polygon class="l" points={f.left}/><polygon class="r" points={f.right}/><polygon class="t" points={f.top}/></g>)}
+            <circle cx={pt(3.3, 3.1, 30)[0]} cy={pt(3.3, 3.1, 30)[1]} r="7" fill="#ffe7a1"/>
+            <circle cx={pt(3.3, 3.1, 30)[0]} cy={pt(3.3, 3.1, 30)[1]} r="16" fill="#ffe7a1" opacity=".25"/>
+          </svg>
+        </div>
+        <div class="game-body">
+          <span class="chip">Cozy game</span>
+          <h3>Cozy Room</h3>
+          <p>Buy furniture and place it on a grid to make a corner that feels like yours. No timers, no pressure: just a calm place to spend what your work earned.</p>
+        </div>
+      </article>
+    </div>
+    <p class="honest reveal"><Icon name="shield" size={16} /> Coins are earned only by real work. The rewards ledger is tamper-evident, and every number is listed under "How rewards work" in the app.</p>
+  </div>
+</section>
+
+<style is:global>
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1rem; }
+  .b-card { padding: 1.5rem; border-radius: var(--radius-xl); background: var(--card-bg); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 1rem; }
+  .b-card p { color: var(--text-muted); font-size: 0.9rem; margin-top: auto; }
+  .b-card p strong { color: var(--text-color); }
+  .b-label { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-text); }
+  .xp { position: relative; width: 112px; height: 112px; }
+  .xp svg { width: 100%; height: 100%; filter: drop-shadow(0 0 8px rgba(var(--primary-rgb), 0.4)); }
+  .xp-n { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700; line-height: 1; }
+  .xp-n small { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .coin-meter { display: flex; flex-direction: column; gap: 0.7rem; padding: 0.4rem 0 0.2rem; }
+  .cm-top { display: flex; align-items: baseline; gap: 0.5rem; }
+  .cm-n { font-family: var(--font-heading); font-size: 2.6rem; font-weight: 700; line-height: 1; }
+  .cm-of { color: var(--text-muted); font-size: 0.9rem; }
+  .coin-meter .m-track { height: 10px; }
+  .flame { position: relative; color: var(--warning-orange); display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-heading); font-size: 2.6rem; font-weight: 700; color: var(--text-color); }
+  .flame svg { color: #ff8a1f; filter: drop-shadow(0 0 12px rgba(255, 138, 31, 0.6)); animation: flick 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes flick { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.07) rotate(2deg); } }
+  .q-list { display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.92rem; }
+  .q-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; }
+  .q-list .m-ring { font-size: 12px; }
+  .badge-block { margin: 1rem 0 2.5rem; padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: var(--radius-xl); background: var(--card-bg); border: 1px solid var(--border-color); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 2rem; align-items: center; }
+  .bb-head h3 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; margin-bottom: 0.6rem; }
+  .bb-head h3 svg { color: var(--accent-text); flex: none; }
+  .bb-head p { color: var(--text-muted); }
+  .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+  .badge { --g: 150, 160, 175; position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 1.1rem 0.6rem 0.9rem; text-align: center; border-radius: 16px; background: var(--card-elevated); border: 1px solid rgba(var(--g), 0.45); box-shadow: 0 0 22px -4px rgba(var(--g), 0.5); }
+  .badge.u { --g: 76, 195, 138; } .badge.r { --g: 86, 156, 214; } .badge.e { --g: 167, 120, 245; }
+  .bd-ico { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: rgb(var(--g)); background: rgba(var(--g), 0.16); box-shadow: inset 0 0 0 1.5px rgba(var(--g), 0.6); }
+  .bd-name { font-weight: 600; font-size: 0.88rem; }
+  .bd-r { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgb(var(--g)); }
+  .badge .m-track { width: 80%; height: 5px; margin-top: 0.3rem; }
+  .games { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .game { border-radius: var(--radius-xl); overflow: hidden; background: var(--card-bg); border: 1px solid var(--border-color); display: flex; flex-direction: column; }
+  .game-art { background: linear-gradient(180deg, rgba(var(--secondary-rgb), 0.22), rgba(var(--primary-rgb), 0.06)); padding: 1rem 1rem 0.2rem; }
+  .game-art svg { display: block; width: 100%; max-width: 380px; margin: 0 auto; }
+  .game-body { padding: 1.4rem 1.6rem 1.8rem; display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
+  .game-body h3 { font-size: 1.5rem; }
+  .game-body p { color: var(--text-muted); }
+  .iso .t { fill: var(--c); } .iso .l { fill: color-mix(in srgb, var(--c) 78%, #000); } .iso .r { fill: color-mix(in srgb, var(--c) 60%, #000); }
+  .iso polygon { stroke: rgba(0, 0, 0, 0.12); stroke-width: 0.6; stroke-linejoin: round; }
+  .thirst { animation: floaty 3.4s ease-in-out infinite; }
+  .honest { display: flex; align-items: flex-start; justify-content: center; gap: 0.6rem; margin: 2rem auto 0; max-width: 680px; color: var(--text-muted); font-size: 0.92rem; text-align: left; }
+  .honest svg { color: var(--accent-text); flex: none; margin-top: 0.2rem; }
+  @media (max-width: 1024px) { .bento { grid-template-columns: repeat(2, 1fr); } .badge-block { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .games { grid-template-columns: 1fr; } .badges { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .bento { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .flame svg, .thirst { animation: none; } }
+</style>

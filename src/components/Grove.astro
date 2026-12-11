@@ -1,0 +1,67 @@
+---
+import Icon from "./Icon.astro";
+const points = [
+  { icon: "lock", t: "Opt-in and private by default", d: "Nobody sees anything until you choose to share it." },
+  { icon: "link", t: "Add by Grove code", d: "No public search and no strangers. You swap a code with someone you know." },
+  { icon: "leaf", t: "Send leaves", d: "A one-tap kudos. No likes, no counters, no pressure to reply." },
+  { icon: "users", t: "Habit buddies and shared goals", d: "Keep a habit alongside a friend, or share a goal and assign steps to each other." },
+];
+---
+<section class="section grove" id="grove">
+  <div class="container">
+    <div class="g-grid">
+      <div class="g-copy reveal">
+        <span class="eyebrow">Grove · optional</span>
+        <h2 class="section-title">Grow beside <span class="text-gradient">your people.</span></h2>
+        <p class="section-subtitle" style="margin:0 0 1.8rem">Grove is a small, quiet corner for friends. It never gets between you and your work.</p>
+        <ul class="g-points">
+          {points.map((p) => (
+            <li><span class="g-ico"><Icon name={p.icon} size={18} /></span><div><strong>{p.t}</strong><span>{p.d}</span></div></li>
+          ))}
+        </ul>
+        <blockquote class="g-rule">No scoreboards, no ranks, and no streak that snaps because a friend had a rough week.</blockquote>
+        <p class="g-note"><Icon name="cloud" size={15} /> Grove needs an optional free account. Everything else in Shuuchuu never does.</p>
+      </div>
+
+      <div class="g-visual reveal" style="--d:.1s">
+        <div class="mk"><div class="m-win w36" aria-hidden="true">
+          <div class="m-bar"><i></i><i></i><i></i><span>Grove</span></div>
+          <div class="m-body">
+            <div class="m-card m-row m-between"><div class="m-col m-g1"><span class="m-up">Your Grove code</span><span class="m-mono m-md">SHU-····-····</span></div><span class="m-btn">Copy</span></div>
+            <div class="m-card m-col">
+              <span class="m-up">Friends</span>
+              <div class="m-row"><span class="m-av" style="background:linear-gradient(135deg,#d9628f,#f08cb0)">A</span><div class="m-grow"><div class="m-sm m-b">Ana</div><div class="m-xs m-mut">Finished a focus session</div></div><span class="m-btn"><Icon name="leaf" size={12} /> Send a leaf</span></div>
+              <div class="m-row"><span class="m-av" style="background:linear-gradient(135deg,#2f9e6b,#4cc38a)">M</span><div class="m-grow"><div class="m-sm m-b">Marco</div><div class="m-xs m-mut">Sent you a leaf</div></div><span class="m-tag g"><Icon name="leaf" size={11} /> New</span></div>
+            </div>
+            <div class="m-grid2">
+              <div class="m-card m-col">
+                <span class="m-up">Shared goal</span><span class="m-sm m-b">Run a 5K together</span>
+                <div class="m-row"><span class="m-ring on"></span><span class="m-xs">Ana: plan the route</span></div>
+                <div class="m-row"><span class="m-ring"></span><span class="m-xs">You: book shoes</span></div>
+              </div>
+              <div class="m-card m-col">
+                <span class="m-up">Habit buddy</span><span class="m-sm m-b">Read 2 pages</span>
+                <div class="m-row m-g1"><span class="m-ring on"></span><span class="m-xs">You</span><span class="m-ring on"></span><span class="m-xs">Marco</span></div>
+                <span class="m-xs m-mut">Just you two, no ranking</span>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <p class="sr-only">Illustration of the Grove screen with a friend code, friends, a shared goal and a habit buddy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .g-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .g-points { display: flex; flex-direction: column; gap: 1.1rem; margin-bottom: 1.8rem; }
+  .g-points li { display: flex; gap: 0.9rem; align-items: flex-start; }
+  .g-ico { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: var(--accent-text); background: rgba(var(--primary-rgb), 0.13); }
+  .g-points strong { display: block; font-size: 0.98rem; }
+  .g-points span:not(.g-ico) { display: block; color: var(--text-muted); font-size: 0.9rem; }
+  .g-rule { font-family: var(--font-heading); font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 600; letter-spacing: -0.02em; padding-left: 1.1rem; border-left: 3px solid var(--primary-color); margin-bottom: 1.2rem; text-wrap: balance; }
+  .g-note { display: flex; gap: 0.5rem; align-items: center; color: var(--text-muted); font-size: 0.88rem; }
+  .g-note svg { color: var(--accent-text); flex: none; }
+  @media (max-width: 960px) { .g-grid { grid-template-columns: 1fr; } }
+</style>

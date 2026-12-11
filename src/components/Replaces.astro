@@ -1,0 +1,47 @@
+---
+import Icon from "./Icon.astro";
+const rows = [
+  { from: "To-do app", icon: "checkcircle", to: "Tasks and Today's Focus" },
+  { from: "Pomodoro timer", icon: "timer", to: "Focus Time hourglass" },
+  { from: "Habit tracker", icon: "repeat", to: "Habits with forgiving streaks" },
+  { from: "Notes app", icon: "note", to: "Notes with a global hotkey" },
+  { from: "Journal", icon: "book", to: "A private, encrypted Diary" },
+  { from: "Calendar", icon: "calendar", to: "Calendar with time blocking" },
+  { from: "Meditation and reading app", icon: "leaf", to: "Wellness: breathing and read-aloud" },
+];
+---
+<section class="section replaces" id="replaces">
+  <div class="container container-narrow">
+    <div class="section-header reveal">
+      <span class="eyebrow">What it replaces</span>
+      <h2 class="section-title">Close six tabs. <span class="text-gradient">Keep one.</span></h2>
+    </div>
+    <div class="rp-table reveal" role="table" aria-label="Tools Shuuchuu replaces">
+      <div class="rp-head" role="row"><span role="columnheader">Instead of</span><span role="columnheader">Built into Shuuchuu</span></div>
+      {rows.map((r) => (
+        <div class="rp-row" role="row">
+          <span class="rp-from" role="cell"><Icon name={r.icon} size={18} /> {r.from}</span>
+          <span class="rp-to" role="cell"><span class="rp-check"><Icon name="check" size={14} /></span> {r.to} <em>Built in</em></span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rp-table { border: 1px solid var(--border-color); border-radius: var(--radius-xl); overflow: hidden; background: var(--card-bg); }
+  .rp-head, .rp-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; padding: 1rem 1.5rem; align-items: center; }
+  .rp-head { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); background: rgba(var(--ink-rgb), 0.03); }
+  .rp-row { border-top: 1px solid var(--border-color); transition: background var(--transition-fast); }
+  .rp-row:hover { background: rgba(var(--primary-rgb), 0.06); }
+  .rp-from { display: flex; align-items: center; gap: 0.7rem; color: var(--text-muted); text-decoration: line-through; text-decoration-color: rgba(var(--ink-rgb), 0.3); }
+  .rp-from :global(svg) { flex: none; }
+  .rp-to { display: flex; align-items: center; gap: 0.7rem; font-weight: 600; }
+  .rp-to em { margin-left: auto; font-style: normal; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); padding: 0.15rem 0.5rem; border-radius: 99px; background: rgba(var(--primary-rgb), 0.12); white-space: nowrap; }
+  .rp-check { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--accent-grad); }
+  @media (max-width: 640px) {
+    .rp-head { display: none; }
+    .rp-row { grid-template-columns: 1fr; gap: 0.35rem; padding: 1rem 1.1rem; }
+    .rp-to em { display: none; }
+  }
+</style>

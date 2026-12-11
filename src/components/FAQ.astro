@@ -1,0 +1,43 @@
+---
+import { SITE } from "../data/site";
+const faqs = [
+  { q: "Is Shuuchuu free?", a: "Yes. The core app is free to download and use." },
+  { q: "Do I need an account?", a: "No. You can use everything without one. An account is only needed for the optional sync and for Grove, the friends corner." },
+  { q: "Where is my data stored?", a: "On your own PC, in a local database. Nothing leaves your computer unless you turn on optional sync, and even then your diary is only ever sent encrypted with a passphrase that only you know." },
+  { q: "Does it work offline?", a: "Yes. Shuuchuu is offline-first, so everything works without an internet connection." },
+  { q: "Windows says \"Windows protected your PC\". Is that safe?", a: "Shuuchuu is new and the installer is not code-signed yet, so Windows SmartScreen shows a warning for apps it has not seen before. Click <strong>More info</strong>, then <strong>Run anyway</strong>." },
+  { q: "What about Mac, Linux or Android?", a: "Right now Shuuchuu is for Windows 10 and 11 (64-bit). Android is planned, with no date promised yet." },
+  { q: "It says beta. What does that mean?", a: `This is version ${SITE.version}. It is an early release, so you may meet rough edges and things will keep changing. Your feedback shapes what comes next: email <a href="mailto:${SITE.email}">${SITE.email}</a> with bugs or ideas.` },
+  { q: "How do I back up or uninstall?", a: "Use the backup option in the app to save your data to a file whenever you like. Uninstalling removes your local data too, so make a backup first if you want to keep it." },
+];
+---
+<section class="section faq" id="faq">
+  <div class="container container-narrow">
+    <div class="section-header reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">What people <span class="text-gradient">ask first.</span></h2>
+    </div>
+    <div class="faq-list reveal">
+      {faqs.map((f) => (
+        <details class="faq-item">
+          <summary><span>{f.q}</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p set:html={f.a}></p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-list { display: flex; flex-direction: column; gap: 0.7rem; }
+  .faq-item { border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--card-bg); transition: border-color var(--transition-smooth); }
+  .faq-item[open] { border-color: rgba(var(--primary-rgb), 0.5); }
+  .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.4rem; font-weight: 600; font-size: 1.02rem; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-plus { position: relative; flex: none; width: 18px; height: 18px; }
+  .faq-plus::before, .faq-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: var(--accent-text); border-radius: 2px; translate: -50% -50%; transition: transform var(--transition-smooth); }
+  .faq-plus::after { transform: rotate(90deg); }
+  .faq-item[open] .faq-plus::after { transform: rotate(0); }
+  .faq-item p { padding: 0 1.4rem 1.3rem; color: var(--text-muted); max-width: 70ch; }
+  .faq-item p :global(strong) { color: var(--text-color); }
+</style>

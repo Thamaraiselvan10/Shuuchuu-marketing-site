@@ -1,0 +1,102 @@
+---
+import Icon from "./Icon.astro";
+import { ACCENTS } from "../data/themes";
+const settings = [
+  { icon: "keyboard", t: "Editable shortcuts" },
+  { icon: "columns", t: "Sidebar: rail, expanded or auto" },
+  { icon: "moon", t: "Quiet hours" },
+  { icon: "zap", t: "Start with Windows" },
+];
+const mascots = ["Cat", "Sprout", "Moon", "Owl", "Fox", "Whale"];
+---
+<section class="section themes" id="themes">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Make it yours</span>
+      <h2 class="section-title">Paint the whole app <span class="text-gradient">in a mood.</span></h2>
+      <p class="section-subtitle">Tap a colour and this page follows, exactly like the app does. It remembers your pick.</p>
+    </div>
+
+    <div class="palette reveal" role="radiogroup" aria-label="Accent theme">
+      {ACCENTS.map((a) => (
+        <button type="button" role="radio" aria-checked="false" class="pal" data-accent-id={a.id} style={`--c1:${a.primary};--c2:${a.secondary}`}>
+          <span class="pal-sw"><i></i><i></i></span>
+          <span class="pal-name">{a.name}</span>
+          <span class="pal-vibe">{a.vibe}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="mi-grid">
+      <article class="mi-card reveal">
+        <h3><Icon name="sun" size={18} /> Light and dark</h3>
+        <p>Every screen is designed twice. Flip it here to see this page switch.</p>
+        <button type="button" class="btn btn-secondary btn-sm" id="mi-theme"><Icon name="moon" size={16} /> Toggle light / dark</button>
+      </article>
+
+      <article class="mi-card reveal" style="--d:.06s">
+        <h3><Icon name="users" size={18} /> 12 animated mascots</h3>
+        <p>Pick a friendly face for your profile. Here are a few of them.</p>
+        <ul class="mascots" aria-hidden="true">
+          <li><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" class="mb"/><path d="M14 26 18 8l12 10M50 26 46 8 34 18" fill="#f0a35e"/><circle cx="32" cy="36" r="19" fill="#f6b877"/><circle cx="25" cy="33" r="2.6" fill="#2a2a2a"/><circle cx="39" cy="33" r="2.6" fill="#2a2a2a"/><path d="M30 40l2 2 2-2z" fill="#d9628f"/><path d="M12 38l8 1M12 44l8-2M52 38l-8 1M52 44l-8-2" stroke="#2a2a2a" stroke-width="1.2" stroke-linecap="round"/></svg></li>
+          <li><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" class="mb"/><circle cx="32" cy="38" r="17" fill="#8fd18f"/><path d="M32 22c0-8 5-12 13-12 0 8-5 12-13 12z" fill="#4cae5c"/><path d="M32 22c0-6-4-9-10-9 0 6 4 9 10 9z" fill="#6cc27a"/><circle cx="26" cy="38" r="2.4" fill="#2a2a2a"/><circle cx="38" cy="38" r="2.4" fill="#2a2a2a"/><path d="M28 44q4 3 8 0" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></li>
+          <li><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" class="mb"/><path d="M42 12a21 21 0 1 0 8 30A17 17 0 0 1 42 12z" fill="#f4dd8a"/><path d="M26 34q3 2 6 0" stroke="#7a6a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="48" cy="18" r="1.8" fill="#fff"/><circle cx="52" cy="28" r="1.2" fill="#fff"/></svg></li>
+          <li><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" class="mb"/><path d="M14 20l6 4M50 20l-6 4" stroke="#8a6a4a" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="18" ry="20" fill="#a8825c"/><circle cx="24" cy="32" r="7" fill="#fff"/><circle cx="40" cy="32" r="7" fill="#fff"/><circle cx="24" cy="33" r="3" fill="#2a2a2a"/><circle cx="40" cy="33" r="3" fill="#2a2a2a"/><path d="M29 40l3 5 3-5z" fill="#f0a35e"/></svg></li>
+          <li><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" class="mb"/><path d="M12 28 16 8l14 12M52 28 48 8 34 20" fill="#e8742f"/><path d="M12 30q20-10 40 0 0 22-20 26-20-4-20-26z" fill="#f08a45"/><path d="M12 38q20 6 40 0-4 14-20 18-16-4-20-18z" fill="#fff"/><circle cx="24" cy="34" r="2.4" fill="#2a2a2a"/><circle cx="40" cy="34" r="2.4" fill="#2a2a2a"/><circle cx="32" cy="43" r="2.4" fill="#2a2a2a"/></svg></li>
+          <li><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" class="mb"/><path d="M8 38c0-14 12-20 24-20s22 8 24 18l6-6-2 14c-6 8-24 10-36 8-10-2-16-6-16-14z" fill="#5aa0d6"/><path d="M14 40c10 6 28 6 38-2-2 8-12 12-22 12-8 0-14-4-16-10z" fill="#d8ecfb"/><circle cx="22" cy="34" r="2.4" fill="#2a2a2a"/><path d="M26 14q-2-6 2-8M32 14q0-6 4-6" stroke="#8cc8f0" stroke-width="2" fill="none" stroke-linecap="round"/></svg></li>
+        </ul>
+        <p class="m-xs m-mut" style="margin-top:.6rem">{mascots.join(" · ")} and more.</p>
+      </article>
+
+      <article class="mi-card reveal" style="--d:.12s">
+        <h3><Icon name="search" size={18} /> Ctrl+K command palette</h3>
+        <p>Jump anywhere or start anything from the keyboard.</p>
+        <div class="mk" aria-hidden="true"><div class="m-win w36">
+          <div class="m-body" style="gap:.6em;padding:.9em">
+            <div class="m-card m-row"><Icon name="search" size={14} /><span class="m-sm">start fo</span><span class="m-xs m-mut" style="margin-left:auto">Ctrl+K</span></div>
+            <div class="m-row cmd on"><Icon name="timer" size={14} /><span class="m-sm m-grow">Start focus session</span><span class="m-tag">Enter</span></div>
+            <div class="m-row cmd"><Icon name="plus" size={14} /><span class="m-sm m-grow">New task</span><span class="m-tag">Ctrl+N</span></div>
+            <div class="m-row cmd"><Icon name="note" size={14} /><span class="m-sm m-grow">Quick note</span></div>
+          </div>
+        </div></div>
+      </article>
+
+      <article class="mi-card reveal" style="--d:.18s">
+        <h3><Icon name="grid" size={18} /> Yours to arrange</h3>
+        <ul class="chips">
+          {settings.map((s) => <li class="chip"><Icon name={s.icon} size={14} /> {s.t}</li>)}
+        </ul>
+        <p style="margin-top:1rem">Show only the sections you use, and switch rewards off entirely if you prefer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; margin-bottom: 2.5rem; }
+  .pal { text-align: left; padding: 1rem; border-radius: var(--radius-lg); background: var(--card-bg); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.35rem; transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth); }
+  .pal:hover { transform: translateY(-3px); border-color: var(--c1); }
+  .pal.is-on { border-color: var(--c1); box-shadow: 0 0 0 1px var(--c1), 0 12px 30px -10px var(--c1); }
+  .pal-sw { display: flex; height: 38px; border-radius: 10px; overflow: hidden; margin-bottom: 0.4rem; }
+  .pal-sw i { flex: 1; } .pal-sw i:first-child { background: var(--c1); } .pal-sw i:last-child { background: var(--c2); }
+  .pal-name { font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem; }
+  .pal-vibe { font-size: 0.78rem; color: var(--text-muted); line-height: 1.35; }
+  .mi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .mi-card { padding: 1.5rem; border-radius: var(--radius-xl); background: var(--card-bg); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.9rem; }
+  .mi-card h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem; }
+  .mi-card h3 svg { color: var(--accent-text); }
+  .mi-card p { color: var(--text-muted); font-size: 0.9rem; }
+  .mi-card .btn { align-self: flex-start; }
+  .mascots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .mascots svg { width: 100%; display: block; }
+  .mb { fill: rgba(var(--primary-rgb), 0.2); }
+  .cmd { padding: 0.5em 0.7em; border-radius: 0.6em; color: var(--text-muted); }
+  .cmd.on { background: rgba(var(--primary-rgb), 0.16); color: var(--text-color); }
+  @media (max-width: 1100px) { .mi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) { .palette { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .mi-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  document.getElementById("mi-theme")?.addEventListener("click", () => (window as any).shuuchuu.toggleTheme());
+</script>

@@ -1,0 +1,104 @@
+---
+import Icon from "./Icon.astro";
+const pillars = [
+  { icon: "book", title: "20 short articles", text: "Short, calm reads about rest, focus and balance, right inside the app." },
+  { icon: "mic", title: "Read aloud, naturally", text: "A natural-sounding voice reads along and highlights each paragraph as it goes." },
+  { icon: "moon", title: "Evening routine", text: "A short wind-down that closes your day and prepares tomorrow." },
+  { icon: "eye", title: "Eye rest", text: "After 45 minutes or more of focus, a two-minute break for your eyes." },
+];
+const paras = [
+  "Your eyes work hardest when they stare at one distance for a long time.",
+  "Every so often, look at something far away and let your focus soften.",
+  "Blink slowly a few times. Notice your shoulders and let them drop.",
+];
+---
+<section class="section wellness" id="wellness">
+  <div class="w-bg" aria-hidden="true">
+    <div class="orb" style="width:480px;height:480px;left:-140px;top:10%;background:#8b5cf6"></div>
+    <div class="orb" style="width:420px;height:420px;right:-120px;bottom:0;background:var(--primary-color);animation-delay:-8s"></div>
+  </div>
+  <div class="container w-inner">
+    <div class="w-copy reveal">
+      <span class="eyebrow">A gentler pace</span>
+      <h2 class="section-title">Rest is <span class="text-gradient">part of the work.</span></h2>
+      <p class="section-subtitle" style="margin:0 0 2rem">Breathe, read, look away. Shuuchuu keeps all three one click from your desk, so looking after yourself never means leaving the app.</p>
+      <div class="w-pillars">
+        {pillars.map((p) => (
+          <div class="w-pillar">
+            <span class="w-ico"><Icon name={p.icon} size={20} /></span>
+            <div><h3>{p.title}</h3><p>{p.text}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="w-visual reveal" style="--d:.1s">
+      <div class="breathe">
+        <div class="b-ring r1" aria-hidden="true"></div>
+        <div class="b-ring r2" aria-hidden="true"></div>
+        <div class="b-core" id="b-core" aria-hidden="true"></div>
+        <div class="b-label"><span class="b-cue" id="b-cue" aria-live="polite">Breathe in</span><span class="b-sub">Breathe with me · 4 s in, 4 s out</span></div>
+      </div>
+
+      <div class="reader mk">
+        <div class="m-win w36" aria-hidden="true">
+          <div class="m-bar"><i></i><i></i><i></i><span>Wellness · Rest your eyes</span></div>
+          <div class="m-body">
+            <div class="m-row m-between"><span class="m-h m-md">Looking far away</span><span class="m-row m-g1 m-acc m-sm"><Icon name="play" size={12} /> Read aloud</span></div>
+            <div class="m-col m-g2" id="reader">
+              {paras.map((t, i) => <p class={`rp ${i === 0 ? "on" : ""}`}>{t}</p>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .wellness { background: linear-gradient(180deg, var(--bg-gradient), color-mix(in srgb, #8b5cf6 12%, var(--bg-gradient)) 50%, var(--bg-gradient)); overflow: hidden; }
+  .w-bg .orb { opacity: 0.2; }
+  [data-theme="light"] .w-bg .orb { opacity: 0.14; }
+  .w-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .w-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.4rem; }
+  .w-pillar { display: flex; gap: 0.8rem; align-items: flex-start; }
+  .w-ico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #a58bfa; background: rgba(139, 92, 246, 0.14); }
+  [data-theme="light"] .w-ico { color: #6d4cd1; }
+  .w-pillar h3 { font-size: 1rem; margin-bottom: 0.2rem; letter-spacing: -0.01em; }
+  .w-pillar p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; }
+  .w-visual { display: flex; flex-direction: column; gap: 1.8rem; align-items: center; }
+  .breathe { position: relative; width: min(100%, 300px); aspect-ratio: 1; display: grid; place-items: center; }
+  .b-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(139, 92, 246, 0.35); }
+  .r1 { inset: 4%; } .r2 { inset: -8%; opacity: 0.5; }
+  .b-core { width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c4b5fd, #8b5cf6 55%, var(--primary-color)); box-shadow: 0 0 80px rgba(139, 92, 246, 0.55); animation: breatheCore 8s ease-in-out infinite; }
+  @keyframes breatheCore { 0%, 100% { transform: scale(0.72); } 50% { transform: scale(1.38); } }
+  .b-label { position: absolute; inset: auto 0 -2.2rem 0; text-align: center; display: flex; flex-direction: column; }
+  .b-cue { font-family: var(--font-heading); font-weight: 600; font-size: 1.1rem; }
+  .b-sub { font-size: 0.74rem; color: var(--text-muted); font-family: var(--font-mono); }
+  .reader { max-width: 440px; margin-top: 2.4rem; }
+  .rp { font-size: 0.95em; color: var(--text-muted); padding: 0.5em 0.7em; border-radius: 0.6em; border-left: 0.2em solid transparent; transition: all 0.4s ease; }
+  .rp.on { color: var(--text-color); background: rgba(139, 92, 246, 0.16); border-left-color: #8b5cf6; }
+  @media (max-width: 960px) { .w-inner { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .w-pillars { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .b-core { animation: none; } }
+</style>
+
+<script>
+  // Breathing cue (4 s in, 4 s out) and read-aloud highlight demo
+  const cue = document.getElementById("b-cue");
+  let inhale = true;
+  setInterval(() => {
+    inhale = !inhale;
+    if (cue) cue.textContent = inhale ? "Breathe in" : "Breathe out";
+  }, 4000);
+
+  const ps = document.querySelectorAll<HTMLElement>("#reader .rp");
+  let k = 0;
+  if (ps.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(() => {
+      ps[k].classList.remove("on");
+      k = (k + 1) % ps.length;
+      ps[k].classList.add("on");
+    }, 3200);
+  }
+</script>

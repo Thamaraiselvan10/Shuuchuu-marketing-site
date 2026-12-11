@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+const cards = [
+  { icon: "wifioff", t: "Offline-first", d: "Everything works without internet. Your tasks, timer, notes and diary never wait on a server." },
+  { icon: "database", t: "Lives on your PC", d: "Your data sits in a local database on your own computer, not in someone else's cloud." },
+  { icon: "users", t: "No account needed", d: "Download, open, start. An optional free account only adds sync and Grove." },
+  { icon: "lock", t: "Diary encrypted", d: "The diary only ever leaves your PC encrypted (AES-256-GCM) with your own passphrase. Only you hold the key." },
+  { icon: "file", t: "Back up to a file", d: "Export a backup file any time and keep it wherever you like. You are never locked in." },
+  { icon: "shield", t: "Tamper-evident rewards", d: "The rewards ledger is hash-chained, so coins and badges are fair and checkable." },
+];
+---
+<section class="section section-alt privacy" id="privacy">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Privacy and under the hood</span>
+      <h2 class="section-title">Your thoughts <span class="text-gradient">stay on your machine.</span></h2>
+      <p class="section-subtitle">The private parts are private by design, not by promise.</p>
+    </div>
+    <div class="pv-grid">
+      {cards.map((c, i) => (
+        <article class="pv-card reveal" style={`--d:${(i % 3) * 0.07}s`}>
+          <span class="pv-ico"><Icon name={c.icon} size={22} /></span>
+          <h3>{c.t}</h3>
+          <p>{c.d}</p>
+        </article>
+      ))}
+    </div>
+    <p class="pv-foot reveal"><Icon name="code" size={16} /> Built with Electron and React.</p>
+  </div>
+</section>
+
+<style>
+  .pv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .pv-card { padding: 1.7rem; border-radius: var(--radius-xl); background: var(--bg-gradient); border: 1px solid var(--border-color); transition: border-color var(--transition-smooth), transform var(--transition-smooth); }
+  .pv-card:hover { border-color: rgba(var(--primary-rgb), 0.5); transform: translateY(-3px); }
+  .pv-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: var(--accent-text); background: rgba(var(--primary-rgb), 0.12); margin-bottom: 1.1rem; }
+  .pv-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .pv-card p { color: var(--text-muted); font-size: 0.93rem; }
+  .pv-foot { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 2.2rem; color: var(--text-muted); font-size: 0.9rem; font-family: var(--font-mono); }
+  @media (max-width: 960px) { .pv-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .pv-grid { grid-template-columns: 1fr; } }
+</style>

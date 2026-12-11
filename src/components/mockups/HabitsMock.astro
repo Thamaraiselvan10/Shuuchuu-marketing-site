@@ -1,0 +1,46 @@
+---
+const cells = Array.from({ length: 7 * 14 }, (_, i) => {
+  const v = (Math.sin(i * 1.7) + Math.cos(i * 0.63) + 2) / 4;
+  return i > 90 ? Math.min(1, v + 0.25) : v;
+});
+const lvl = (v: number) => (v > 0.78 ? 4 : v > 0.58 ? 3 : v > 0.38 ? 2 : v > 0.2 ? 1 : 0);
+---
+<div class="mk"><div class="m-win" aria-hidden="true">
+  <div class="m-bar"><i></i><i></i><i></i><span>Habits</span></div>
+  <div class="m-body">
+    <div class="m-grid2">
+      <div class="m-card m-row m-g2">
+        <div class="hs">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="rgba(var(--ink-rgb),.12)" stroke-width="8"/><circle cx="40" cy="40" r="32" fill="none" stroke="var(--primary-color)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="28" transform="rotate(-90 40 40)"/></svg>
+          <span class="m-h m-b">72</span>
+        </div>
+        <div class="m-col m-g1"><span class="m-b m-sm">Read 2 pages</span><span class="m-mut m-xs">Habit strength</span><span class="m-tag g">Never miss twice</span></div>
+      </div>
+      <div class="m-card m-col m-g1">
+        <span class="m-up">This week</span>
+        <div class="m-row m-g1">{["M","T","W","T","F","S","S"].map((d, i) => <span class={`wd ${i < 4 ? "on" : ""} ${i === 5 ? "rest" : ""}`}>{d}</span>)}</div>
+        <span class="m-xs m-mut">Saturday is a rest day</span>
+      </div>
+    </div>
+    <div class="m-card">
+      <div class="m-row m-between" style="margin-bottom:.7em"><span class="m-up">Last 14 weeks</span><span class="m-xs m-mut">Weekly review ready</span></div>
+      <div class="heat">{cells.map((v) => <i class={`l${lvl(v)}`}></i>)}</div>
+    </div>
+    <div class="m-card flat m-col">
+      <span class="m-up">Habit builder</span>
+      <span class="m-sm">After I pour my coffee, I will <b>stretch</b>.</span>
+      <div class="m-row m-g1"><span class="m-tag p">Two-minute version: one stretch</span><span class="m-tag">Becoming: someone who moves</span></div>
+    </div>
+  </div>
+</div></div>
+<style is:global>
+  .hs { position: relative; width: 4.8em; height: 4.8em; flex: none; display: grid; place-items: center; }
+  .hs svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wd { width: 2em; height: 2em; border-radius: 50%; display: grid; place-items: center; font-size: 0.8em; font-weight: 600; background: rgba(var(--ink-rgb), 0.08); color: var(--text-muted); }
+  .wd.on { background: var(--primary-color); color: #fff; }
+  .wd.rest { background: transparent; border: 1.5px dashed rgba(var(--ink-rgb), 0.3); }
+  .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 0.28em; }
+  .heat i { aspect-ratio: 1; border-radius: 0.25em; background: rgba(var(--ink-rgb), 0.08); }
+  .heat i.l1 { background: rgba(var(--primary-rgb), 0.25); } .heat i.l2 { background: rgba(var(--primary-rgb), 0.45); }
+  .heat i.l3 { background: rgba(var(--primary-rgb), 0.7); } .heat i.l4 { background: var(--primary-color); }
+</style>

@@ -1,0 +1,187 @@
+---
+import Icon from "./Icon.astro";
+import Hourglass from "./Hourglass.astro";
+
+const stops = [
+  { time: "08:30", label: "Morning", mode: "Arrival", title: "Wake up to three things, not thirty.",
+    text: "Once a day there is an optional breath, then you choose the three things that must happen. Been away? A fresh-start card greets you instead of a pile of overdue guilt.", key: "arrival" },
+  { time: "11:00", label: "Midday", mode: "Do", title: "Load today's cart, only as full as you mean it.",
+    text: "Today's Focus is a cart you fill on purpose, with every estimate adding up in view. Go past five tasks and a gentle nudge asks if you really mean it.", key: "cart" },
+  { time: "14:00", label: "Deep work", mode: "Focus", title: "Turn the hourglass. Park the stray thoughts.",
+    text: "Start a session on the task itself. Sand falls, lo-fi plays, and the thought about the electricity bill goes to the parking lot to become a task later.", key: "focus" },
+  { time: "16:30", label: "Afternoon", mode: "Recharge", title: "Look away. Read something kind.",
+    text: "After 45 minutes or more of focus, Shuuchuu offers a short eye rest. Or let a wellness article be read aloud to you in a natural voice.", key: "recharge" },
+  { time: "21:00", label: "Evening", mode: "Close your day", title: "Shut the day like a book.",
+    text: "See what you finished, slide the rest to tomorrow in one tap, and leave one line in your private Diary. Unfinished business stops nagging.", key: "close" },
+];
+---
+<section class="section section-alt day" id="day">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">A day in Shuuchuu</span>
+      <h2 class="section-title">A day, <span class="text-gradient">from first breath to lights out.</span></h2>
+      <p class="section-subtitle">Shuuchuu changes shape as your day does: a soft start, a clear middle, a gentle landing. Scroll through one.</p>
+    </div>
+
+    <div class="day-grid">
+      <div class="day-rail" aria-hidden="true">
+        <div class="day-clock">
+          <span class="dc-time" id="dc-time">08:30</span>
+          <span class="dc-label" id="dc-label">Morning</span>
+        </div>
+      </div>
+
+      <ol class="day-stops" id="day-stops">
+        {stops.map((s, i) => (
+          <li class="stop reveal" data-time={s.time} data-label={s.label}>
+            <div class="stop-copy">
+              <div class="stop-meta"><span class="stop-time">{s.time}</span><span class="m-tag p">{s.mode}</span></div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+            <div class="stop-mock mk" aria-hidden="true">
+              <div class="m-win w36">
+                {s.key === "arrival" && (
+                  <div class="m-body">
+                    <div class="m-row m-between"><span class="m-h m-md">Good morning</span><span class="m-tag">Optional</span></div>
+                    <div class="m-row m-g3">
+                      <div class="breath"><span></span></div>
+                      <div class="m-col m-g1"><span class="m-b">Take one breath</span><span class="m-mut m-sm">In for 4, out for 4. Or skip it.</span></div>
+                    </div>
+                    <div class="m-card flat m-col">
+                      <span class="m-up">Pick your top three</span>
+                      <div class="m-row"><span class="m-ring on"></span><span class="m-sm">Write the project outline</span></div>
+                      <div class="m-row"><span class="m-ring on"></span><span class="m-sm">Reply to Priya</span></div>
+                      <div class="m-row"><span class="m-ring"></span><span class="m-sm m-mut">Choose one more...</span></div>
+                    </div>
+                  </div>
+                )}
+                {s.key === "cart" && (
+                  <div class="m-body">
+                    <div class="m-row m-between"><span class="m-h m-md">Today's Focus</span><span class="m-tag p">5 tasks · 3h 30m</span></div>
+                    {[["Write the project outline", "45m"], ["Review pull request", "30m"], ["Prepare the demo", "1h"], ["Email the landlord", "15m"], ["Plan next week", "1h"]].map((t) => (
+                      <div class="m-card flat m-row m-between"><span class="m-sm">{t[0]}</span><span class="m-tag">{t[1]}</span></div>
+                    ))}
+                    <div class="m-card m-row nudge"><Icon name="sparkle" size={16} /><span class="m-sm">That is a full day. Is this everything for today?</span></div>
+                  </div>
+                )}
+                {s.key === "focus" && (
+                  <div class="m-body">
+                    <div class="m-row m-g3">
+                      <div style="width:9.5em;flex:none"><Hourglass id="hg-day" p={0.55} running /></div>
+                      <div class="m-col m-g1 m-grow">
+                        <span class="m-up">Focusing on</span>
+                        <span class="m-h m-md">Prepare the demo</span>
+                        <span class="m-mono m-lg">24:10</span>
+                        <span class="m-tag g"><Icon name="music" size={12} /> Lo-fi beat 3</span>
+                      </div>
+                    </div>
+                    <div class="m-card flat m-col">
+                      <span class="m-up">Parking lot</span>
+                      <div class="m-row m-between"><span class="m-sm">Call the bank about the card</span><span class="m-btn">To task</span></div>
+                    </div>
+                  </div>
+                )}
+                {s.key === "recharge" && (
+                  <div class="m-body">
+                    <div class="m-card eye">
+                      <div class="m-row"><Icon name="eye" size={20} /><span class="m-h m-md">Rest your eyes, 2 min</span></div>
+                      <p class="m-sm m-mut" style="margin-top:.5em">You focused for 52 minutes. Look at something far away.</p>
+                    </div>
+                    <div class="m-card flat m-col">
+                      <div class="m-row m-between"><span class="m-up">Reading aloud</span><span class="m-row m-g1 m-acc"><Icon name="play" size={12} /> 1:20</span></div>
+                      <div class="m-ln" style="--w:92%"></div>
+                      <div class="m-ln hl" style="--w:100%"></div>
+                      <div class="m-ln" style="--w:70%"></div>
+                    </div>
+                  </div>
+                )}
+                {s.key === "close" && (
+                  <div class="m-body">
+                    <div class="m-row m-between"><span class="m-h m-md">Close your day</span><span class="m-tag g">4 done</span></div>
+                    <div class="m-card flat m-col">
+                      <div class="m-row"><span class="m-ring on"></span><span class="m-sm m-mut">Write the project outline</span></div>
+                      <div class="m-row"><span class="m-ring on"></span><span class="m-sm m-mut">Prepare the demo</span></div>
+                      <div class="m-row m-between"><span class="m-sm">2 left</span><span class="m-btn">Move to tomorrow</span></div>
+                    </div>
+                    <div class="m-card m-col">
+                      <span class="m-up">One line for your diary</span>
+                      <span class="m-sm">Finished the outline. Felt steady today.</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .day-grid { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2rem; }
+  .day-rail { position: relative; }
+  .day-clock { position: sticky; top: 130px; display: flex; flex-direction: column; gap: 0.2rem; }
+  .dc-time { font-family: var(--font-mono); font-size: clamp(2rem, 3.4vw, 2.8rem); font-weight: 500; letter-spacing: -0.04em; color: var(--text-color); font-variant-numeric: tabular-nums; }
+  .dc-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-text); font-weight: 600; }
+  .day-stops { position: relative; display: flex; flex-direction: column; gap: clamp(3rem, 7vw, 5.5rem); padding-left: 2.6rem; }
+  .day-stops::before, .day-stops::after { content: ""; position: absolute; left: 7px; top: 8px; width: 2px; border-radius: 2px; }
+  .day-stops::before { bottom: 8px; background: rgba(var(--ink-rgb), 0.12); }
+  .day-stops::after { height: calc((100% - 16px) * var(--prog, 0)); background: linear-gradient(var(--primary-color), var(--secondary-color)); box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.6); }
+  .stop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+  .stop::before {
+    content: ""; position: absolute; left: calc(-2.6rem + 1px); top: 0.55rem; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg-secondary); border: 2px solid rgba(var(--ink-rgb), 0.3); transition: all 0.4s ease; z-index: 1;
+  }
+  .stop.passed::before { background: var(--primary-color); border-color: var(--primary-color); box-shadow: 0 0 0 5px rgba(var(--primary-rgb), 0.2); }
+  .stop-meta { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.8rem; }
+  .stop-time { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); }
+  .stop h3 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin-bottom: 0.7rem; text-wrap: balance; }
+  .stop p { color: var(--text-muted); }
+  .breath { width: 4.6em; height: 4.6em; flex: none; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, rgba(var(--primary-rgb), 0.25), transparent 70%); }
+  .breath span { width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--accent-grad); animation: breathe 8s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(0.7); } 50% { transform: scale(1.35); } }
+  .nudge { background: rgba(255, 165, 2, 0.1); border-color: rgba(255, 165, 2, 0.35); color: #d98a00; }
+  .eye { background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.15), var(--card-bg)); }
+  .m-ln.hl { background: rgba(var(--primary-rgb), 0.55); }
+  @media (max-width: 960px) {
+    .day-grid { grid-template-columns: 1fr; }
+    .day-rail { display: none; }
+    .stop { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) { .day-stops { padding-left: 2rem; } .stop::before { left: calc(-2rem + 1px); } }
+  @media (prefers-reduced-motion: reduce) { .breath span { animation: none; transform: scale(1); } }
+</style>
+
+<script>
+  const wrap = document.getElementById("day-stops");
+  const timeEl = document.getElementById("dc-time");
+  const labelEl = document.getElementById("dc-label");
+  if (wrap) {
+    const stops = Array.from(wrap.querySelectorAll<HTMLElement>(".stop"));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = wrap.getBoundingClientRect();
+      const mid = innerHeight * 0.55;
+      const prog = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      wrap.style.setProperty("--prog", prog.toFixed(3));
+      let cur = stops[0];
+      stops.forEach((s) => {
+        const top = s.getBoundingClientRect().top;
+        const passed = top < mid;
+        s.classList.toggle("passed", passed);
+        if (passed) cur = s;
+      });
+      if (timeEl && labelEl) {
+        timeEl.textContent = cur.dataset.time ?? "";
+        labelEl.textContent = cur.dataset.label ?? "";
+      }
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener("scroll", req, { passive: true });
+    addEventListener("resize", req);
+    update();
+  }
+</script>

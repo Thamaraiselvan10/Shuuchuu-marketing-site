@@ -1,0 +1,47 @@
+---
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+const blocks = [
+  [0, 8, 14, "ev", "Standup"], [0, 40, 30, "foc", "Deep work"], [1, 20, 44, "plan", "Outline"], [1, 70, 16, "rest", "Rest"],
+  [2, 6, 30, "foc", "Deep work"], [2, 50, 22, "ev", "Review"], [3, 30, 40, "plan", "Demo prep"], [4, 10, 18, "ev", "1:1"], [4, 56, 24, "plan", "Plan week"],
+];
+---
+<div class="mk"><div class="m-win" aria-hidden="true">
+  <div class="m-bar"><i></i><i></i><i></i><span>Calendar</span></div>
+  <div class="m-body">
+    <div class="m-row m-between">
+      <div class="seg2"><span>Day</span><span class="on">Week</span><span>Month</span><span>Agenda</span></div>
+      <span class="m-btn pri">Find a time</span>
+    </div>
+    <div class="m-card cal">
+      <div class="cal-head">{days.map((d) => <span class="m-up">{d}</span>)}</div>
+      <div class="cal-grid">
+        {days.map((_, di) => (
+          <div class="cal-col">
+            {blocks.filter((b) => b[0] === di).map((b) => <span class={`cb ${b[3]}`} style={`top:${b[1]}%;height:${b[2]}%`}>{b[4]}</span>)}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="m-card flat">
+      <div class="m-row m-between m-xs" style="margin-bottom:.5em"><span class="m-b">Load vs free time, this week</span><span class="m-mut">19h planned · 21h free</span></div>
+      <div class="loadbar"><i style="--w:22%;background:var(--primary-color)"></i><i style="--w:30%;background:var(--success-green)"></i><i style="--w:8%;background:var(--secondary-color);opacity:.6"></i></div>
+    </div>
+  </div>
+</div></div>
+<style is:global>
+  .seg2 { display: inline-flex; background: rgba(var(--ink-rgb), 0.07); border-radius: 0.7em; padding: 0.25em; font-size: 0.85em; }
+  .seg2 span { padding: 0.3em 0.8em; border-radius: 0.5em; color: var(--text-muted); }
+  .seg2 .on { background: var(--card-bg); color: var(--text-color); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  .cal { padding: 0.7em; }
+  .cal-head, .cal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4em; }
+  .cal-head { margin-bottom: 0.4em; text-align: center; }
+  .cal-grid { height: 15em; }
+  .cal-col { position: relative; border-left: 1px dashed rgba(var(--ink-rgb), 0.12); }
+  .cb { position: absolute; left: 0.2em; right: 0.2em; padding: 0.3em 0.45em; border-radius: 0.5em; font-size: 0.72em; font-weight: 600; overflow: hidden; color: #fff; }
+  .cb.ev { background: rgba(var(--primary-rgb), 0.85); }
+  .cb.foc { background: #2fb36a; }
+  .cb.plan { background: rgba(var(--secondary-rgb), 0.4); color: var(--text-color); }
+  .cb.rest { background: transparent; border: 1.5px dashed rgba(var(--ink-rgb), 0.35); color: var(--text-muted); }
+  .loadbar { display: flex; height: 0.7em; border-radius: 99em; overflow: hidden; background: rgba(var(--ink-rgb), 0.1); }
+  .loadbar i { width: var(--w); display: block; }
+</style>

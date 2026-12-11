@@ -1,0 +1,37 @@
+---
+import Icon from "../Icon.astro";
+---
+<div class="mk"><div class="m-win" aria-hidden="true">
+  <div class="m-bar"><i></i><i></i><i></i><span>Tasks</span></div>
+  <div class="m-body">
+    <div class="m-card m-row cap">
+      <Icon name="plus" size={16} />
+      <span class="m-sm m-grow">call mom tomorrow 5pm <b>!high</b> ~20m</span>
+      <span class="m-tag p">Tomorrow 17:00</span><span class="m-tag r">High</span><span class="m-tag">20m</span>
+    </div>
+    <div class="m-grid3">
+      <div class="m-col kcol">
+        <span class="m-up">To do</span>
+        <div class="m-card flat kc"><span class="m-sm">Write the outline</span><div class="m-row m-g1"><span class="m-tag r">High</span><span class="m-tag">45m</span></div></div>
+        <div class="m-card flat kc"><span class="m-sm">Review pull request</span><div class="m-row m-g1"><span class="m-tag a">Due 15:00</span><span class="m-tag">30m</span></div></div>
+      </div>
+      <div class="m-col kcol">
+        <span class="m-up">In focus</span>
+        <div class="m-card kc lift"><span class="m-sm">Prepare the demo</span><div class="m-row m-g1"><span class="m-tag p">Focusing</span><span class="m-tag">1h</span></div></div>
+        <div class="m-card flat kc ghost-drop"></div>
+      </div>
+      <div class="m-col kcol">
+        <span class="m-up">Done today</span>
+        <div class="m-card flat kc"><span class="m-sm m-mut" style="text-decoration:line-through">Reply to Priya</span><span class="m-tag g">Done</span></div>
+        <div class="m-card flat kc"><span class="m-sm m-mut" style="text-decoration:line-through">Book dentist</span><span class="m-tag g">Done</span></div>
+      </div>
+    </div>
+    <div class="m-card flat m-row m-between"><span class="m-sm m-mut">3 tasks carried over from yesterday</span><span class="m-btn pri">Plan them</span></div>
+  </div>
+</div></div>
+<style is:global>
+  .kc { padding: 0.7em; display: flex; flex-direction: column; gap: 0.5em; }
+  .kc.lift { transform: rotate(-2.2deg) translateY(-0.2em); box-shadow: 0 1em 2em -0.5em rgba(var(--shadow-rgb), 0.5); border-color: rgba(var(--primary-rgb), 0.6); }
+  .ghost-drop { min-height: 3em; border: 1.5px dashed rgba(var(--ink-rgb), 0.25); background: transparent; }
+  .cap { border-color: rgba(var(--primary-rgb), 0.45); box-shadow: 0 0 0 0.25em rgba(var(--primary-rgb), 0.1); flex-wrap: wrap; }
+</style>

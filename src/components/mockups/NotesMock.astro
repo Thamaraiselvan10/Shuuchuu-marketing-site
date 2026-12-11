@@ -1,0 +1,38 @@
+---
+import Icon from "../Icon.astro";
+---
+<div class="mk"><div class="m-win" aria-hidden="true">
+  <div class="m-bar"><i></i><i></i><i></i><span>Notes</span></div>
+  <div class="m-shell">
+    <div class="nlist m-hide-sm">
+      <span class="m-up">Inbox</span>
+      <div class="ni on"><span class="m-sm m-b">Portfolio ideas</span><span class="m-xs m-mut">Just now</span></div>
+      <div class="ni"><span class="m-sm m-b">Reading list</span><span class="m-xs m-mut">Yesterday</span></div>
+      <div class="ni"><span class="m-sm m-b">Meeting notes</span><span class="m-xs m-mut">Mon</span></div>
+      <div class="m-row m-g1" style="margin-top:.4em"><span class="m-tag p">work</span><span class="m-tag">ideas</span></div>
+    </div>
+    <div class="m-main">
+      <div class="m-row m-between"><span class="m-h m-lg">Portfolio ideas</span><span class="m-tag"><Icon name="pin" size={11} /> Pinned</span></div>
+      <div class="m-col m-g1"><div class="m-ln" style="--w:96%"></div><div class="m-ln" style="--w:88%"></div>
+        <div class="m-row m-g1"><div class="m-ln" style="--w:30%"></div><span class="m-tag p"><Icon name="link" size={11} /> Launch the portfolio</span></div>
+        <div class="m-ln" style="--w:72%"></div></div>
+      <div class="m-row m-g2 sk">
+        <svg viewBox="0 0 120 50" aria-hidden="true"><path d="M6 36C20 8 34 8 44 28S68 44 78 20s22-8 36 8" fill="none" stroke="var(--primary-color)" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="m-xs m-mut">Sketch pad</span>
+      </div>
+      <div class="m-card flat m-row m-between"><span class="m-xs m-mut">Linked from 2 notes</span><span class="m-xs m-b">Reading list, Meeting notes</span></div>
+    </div>
+  </div>
+  <div class="quickcap">
+    <div class="m-row m-g1"><span class="m-tag p m-mono">Ctrl + Shift + Space</span><span class="m-xs m-mut">capture from anywhere</span></div>
+    <span class="m-sm">Idea: add a dark-mode toggle|</span>
+  </div>
+</div></div>
+<style is:global>
+  .nlist { width: 11em; flex: none; padding: 1.1em; display: flex; flex-direction: column; gap: 0.5em; border-right: 1px solid var(--border-color); }
+  .ni { display: flex; flex-direction: column; padding: 0.55em 0.7em; border-radius: 0.6em; }
+  .ni.on { background: rgba(var(--primary-rgb), 0.14); }
+  .sk { padding: 0.5em 0.7em; border: 1.5px dashed rgba(var(--ink-rgb), 0.2); border-radius: 0.7em; }
+  .sk svg { width: 7em; height: 3em; }
+  .quickcap { margin: 0 1.2em 1.2em; padding: 0.9em 1em; border-radius: 0.9em; display: flex; flex-direction: column; gap: 0.4em; background: var(--card-elevated); border: 1px solid rgba(var(--primary-rgb), 0.5); box-shadow: 0 0 0 0.3em rgba(var(--primary-rgb), 0.1), 0 1em 2em -0.6em rgba(var(--shadow-rgb), 0.5); }
+</style>

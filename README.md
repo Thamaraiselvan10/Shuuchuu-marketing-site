@@ -1,44 +1,29 @@
-# Astro Starter Kit: Minimal
+# Shuuchuu marketing site
+
+The landing page for [Shuuchuu](https://github.com/Thamaraiselvan10), a calm, offline-first productivity app for Windows.
+Built with Astro 5 and plain CSS. The product visuals are code-drawn mockups (no screenshots), so they follow the light/dark theme and the accent picker.
+
+## Develop
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # production build to ./dist
+npm run preview   # serve the production build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Project layout
 
-## 🚀 Project Structure
+- `src/pages/index.astro`: the page, one component per section
+- `src/components/`: sections; `mockups/` holds the code-drawn app screens
+- `src/data/site.ts`: version, installer size, download URL (single source of truth)
+- `src/data/themes.ts`: the 10 accent themes; `src/data/features.ts`: feature copy
+- `src/styles/global.css`: design tokens; `mockups.css`: shared mockup styles
 
-Inside of your Astro project, you'll see the following folders and files:
+## Updating the installer
 
-```text
+The installer is served from `public/Shuuchuu-Setup.exe` (tracked with Git LFS) at the stable URL `/Shuuchuu-Setup.exe`.
 
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/`  directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+1. Copy the new build over `public/Shuuchuu-Setup.exe`.
+2. Update `version`, `versionShort` and `sizeMB` in `src/data/site.ts`.
+3. Build and deploy.

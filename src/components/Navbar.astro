@@ -1,337 +1,133 @@
 ---
+import Wordmark from "./Wordmark.astro";
+import AccentPicker from "./AccentPicker.astro";
+import Icon from "./Icon.astro";
+import { SITE } from "../data/site";
+
 const navLinks = [
   { href: "#features", label: "Features" },
-  { href: "#why", label: "Why Shuuchuu" },
-  { href: "#wellness", label: "Wellness" },
-  { href: "#download", label: "Download" },
+  { href: "#day", label: "A day" },
+  { href: "#rewards", label: "Rewards" },
+  { href: "#privacy", label: "Privacy" },
+  { href: "#faq", label: "FAQ" },
 ];
 ---
 
-<nav class="navbar">
+<header class="navbar" id="navbar">
   <div class="navbar-container container">
-    <!-- Logo -->
-    <a href="/" class="navbar-logo">
-      <img src="/app-icon.png" alt="Shuuchuu Logo" class="logo-icon-img" />
-      <span class="logo-text">Shuuchuu</span>
+    <a href="/" class="navbar-logo" aria-label="Shuuchuu home">
+      <Wordmark id="vein-nav" />
     </a>
 
-    <!-- Desktop Navigation -->
-    <ul class="navbar-links">
-      {
-        navLinks.map((link) => (
-          <li>
-            <a href={link.href} class="nav-link">
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <nav aria-label="Primary">
+      <ul class="navbar-links">
+        {navLinks.map((l) => (
+          <li><a href={l.href} class="nav-link">{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
 
-    <!-- Actions -->
     <div class="navbar-actions">
-      <!-- Theme Toggle -->
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-        <svg
-          class="icon-sun"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <circle cx="12" cy="12" r="5"></circle>
-          <path
-            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
-          ></path>
-        </svg>
-        <svg
-          class="icon-moon"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
+      <AccentPicker />
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <Icon name="sun" class="icon-sun" />
+        <Icon name="moon" class="icon-moon" />
       </button>
-
-      <!-- CTA Button -->
-      <a href="/Shuuchuu-Setup.exe" download class="btn btn-primary navbar-cta">
-        Download
+      <a href={SITE.downloadUrl} download class="btn btn-primary btn-sm navbar-cta">
+        <Icon name="download" size={16} /> Download
       </a>
-
-      <!-- Mobile Menu Button -->
-      <button
-        class="mobile-menu-btn"
-        id="mobile-menu-btn"
-        aria-label="Toggle menu"
-      >
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <Icon name="menu" class="i-open" />
+        <Icon name="x" class="i-close" />
       </button>
     </div>
   </div>
 
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu" id="mobile-menu" hidden>
     <ul class="mobile-links">
-      {
-        navLinks.map((link) => (
-          <li>
-            <a href={link.href} class="mobile-link">
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
+      {navLinks.map((l) => (
+        <li><a href={l.href} class="mobile-link">{l.label}</a></li>
+      ))}
+      <li>
+        <a href={SITE.downloadUrl} download class="btn btn-primary mobile-dl">
+          <Icon name="download" size={18} /> Download for Windows
+        </a>
+      </li>
     </ul>
   </div>
-</nav>
+</header>
 
 <style>
   .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    background: rgba(30, 30, 30, 0.8);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border-color);
-    transition: all var(--transition-smooth);
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: transparent; border-bottom: 1px solid transparent;
+    transition: background var(--transition-smooth), border-color var(--transition-smooth), backdrop-filter var(--transition-smooth);
   }
-
-  [data-theme="light"] .navbar {
-    background: rgba(255, 255, 255, 0.9);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  .navbar.scrolled, .navbar.menu-open {
+    background: color-mix(in srgb, var(--bg-gradient) 82%, transparent);
+    backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    border-bottom-color: var(--border-color);
   }
-
-  [data-theme="light"] .nav-link {
-    color: #1a1a1a;
-    font-weight: 600;
-  }
-
-  [data-theme="light"] .nav-link:hover {
-    color: var(--primary-color);
-  }
-
-  .navbar-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 72px;
-  }
-
-  /* Logo */
-  .navbar-logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text-color);
-    text-decoration: none;
-  }
-
-  .logo-icon-img {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-sm);
-    object-fit: contain;
-  }
-
-  .logo-text {
-    background: linear-gradient(
-      135deg,
-      var(--primary-color),
-      var(--secondary-color)
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Navigation Links */
-  .navbar-links {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xl);
-    list-style: none;
-  }
-
-  .nav-link {
-    color: var(--text-muted);
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: color var(--transition-fast);
-    position: relative;
-  }
-
+  .navbar-container { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); gap: 1rem; }
+  .navbar-logo { display: flex; align-items: center; color: var(--text-color); }
+  .navbar-logo :global(svg) { height: 26px; width: auto; display: block; }
+  .navbar-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-link { color: var(--text-muted); font-weight: 500; font-size: 0.92rem; position: relative; padding: 0.3rem 0; }
   .nav-link::after {
-    content: "";
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(
-      135deg,
-      var(--primary-color),
-      var(--secondary-color)
-    );
-    transition: width var(--transition-smooth);
+    content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%;
+    background: var(--accent-grad); transform: scaleX(0); transform-origin: left; transition: transform var(--transition-smooth);
   }
-
-  .nav-link:hover {
-    color: var(--text-color);
+  .nav-link:hover { color: var(--text-color); }
+  .nav-link:hover::after { transform: scaleX(1); }
+  .navbar-actions { display: flex; align-items: center; gap: 0.35rem; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: var(--radius-md); color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center; transition: all var(--transition-fast);
   }
+  .icon-btn:hover { background: var(--nav-hover-bg); color: var(--text-color); }
+  .navbar-cta { margin-left: 0.4rem; }
+  .icon-moon { display: none; }
+  :global([data-theme="light"]) .icon-sun { display: none; }
+  :global([data-theme="light"]) .icon-moon { display: block; }
+  .mobile-menu-btn { display: none; }
+  .i-close { display: none; }
+  .menu-open .i-open { display: none; }
+  .menu-open .i-close { display: block; }
+  .mobile-menu { padding: 0.5rem 1rem 1.25rem; }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-links { display: flex; flex-direction: column; gap: 0.15rem; }
+  .mobile-link { display: block; padding: 0.85rem 0.75rem; color: var(--text-color); font-weight: 500; border-radius: var(--radius-md); }
+  .mobile-link:hover { background: var(--nav-hover-bg); color: var(--text-color); }
+  .mobile-dl { width: 100%; margin-top: 0.75rem; }
 
-  .nav-link:hover::after {
-    width: 100%;
+  @media (max-width: 860px) {
+    .navbar-links, .navbar-cta { display: none; }
+    .mobile-menu-btn { display: flex; }
   }
-
-  /* Actions */
-  .navbar-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-  }
-
-  /* Theme Toggle */
-  .theme-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
-    color: var(--text-muted);
-    transition: all var(--transition-fast);
-  }
-
-  .theme-toggle:hover {
-    background: var(--nav-hover-bg);
-    color: var(--primary-color);
-  }
-
-  .icon-moon {
-    display: none;
-  }
-
-  [data-theme="light"] .icon-sun {
-    display: none;
-  }
-  [data-theme="light"] .icon-moon {
-    display: block;
-  }
-
-  /* Navbar CTA */
-  .navbar-cta {
-    padding: var(--space-sm) var(--space-lg);
-    font-size: 0.9rem;
-  }
-
-  /* Mobile Menu Button */
-  .mobile-menu-btn {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    padding: var(--space-sm);
-  }
-
-  .hamburger-line {
-    width: 24px;
-    height: 2px;
-    background: var(--text-color);
-    border-radius: 2px;
-    transition: all var(--transition-fast);
-  }
-
-  /* Mobile Menu */
-  .mobile-menu {
-    display: none;
-    padding: var(--space-lg);
-    background: var(--card-bg);
-    border-top: 1px solid var(--border-color);
-  }
-
-  .mobile-menu.active {
-    display: block;
-  }
-
-  .mobile-links {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-  }
-
-  .mobile-link {
-    display: block;
-    padding: var(--space-md);
-    color: var(--text-color);
-    font-weight: 500;
-    border-radius: var(--radius-md);
-    transition: background var(--transition-fast);
-  }
-
-  .mobile-link:hover {
-    background: var(--nav-hover-bg);
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    .navbar-links {
-      display: none;
-    }
-
-    .navbar-cta {
-      display: none;
-    }
-
-    .mobile-menu-btn {
-      display: flex;
-    }
-  }
+  @media (min-width: 861px) { .mobile-menu { display: none !important; } }
 </style>
 
 <script>
-  // Theme toggle
-  const themeToggle = document.getElementById("theme-toggle");
-  themeToggle?.addEventListener("click", () => {
-    (window as any).toggleTheme();
+  const nav = document.getElementById("navbar");
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+
+  document.getElementById("theme-toggle")?.addEventListener("click", () => (window as any).shuuchuu.toggleTheme());
+
+  const setMenu = (open: boolean) => {
+    if (!menu || !btn) return;
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    nav?.classList.toggle("menu-open", open);
+  };
+  btn?.addEventListener("click", () => setMenu(Boolean(menu?.hidden)));
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu && !menu.hidden) { setMenu(false); btn?.focus(); }
   });
 
-  // Mobile menu toggle
-  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-  const mobileMenu = document.getElementById("mobile-menu");
-
-  mobileMenuBtn?.addEventListener("click", () => {
-    mobileMenu?.classList.toggle("active");
-  });
-
-  // Close mobile menu on link click
-  const mobileLinks = document.querySelectorAll(".mobile-link");
-  mobileLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileMenu?.classList.remove("active");
-    });
-  });
-
-  // Navbar scroll effect
-  const navbar = document.querySelector(".navbar");
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-      navbar?.classList.add("scrolled");
-    } else {
-      navbar?.classList.remove("scrolled");
-    }
-  });
+  const onScroll = () => nav?.classList.toggle("scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 </script>

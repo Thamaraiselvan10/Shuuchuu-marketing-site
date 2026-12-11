@@ -1,26 +1,37 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import WhySection from '../components/WhySection.astro';
-import FeatureDeepDive from '../components/FeatureDeepDive.astro';
-import WellnessSection from '../components/WellnessSection.astro';
-import TechSection from '../components/TechSection.astro';
-import FinalCTA from '../components/FinalCTA.astro';
-import Footer from '../components/Footer.astro';
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import ProblemSection from "../components/ProblemSection.astro";
+import DayFlow from "../components/DayFlow.astro";
+import FeatureDeepDive from "../components/FeatureDeepDive.astro";
+import Wellness from "../components/Wellness.astro";
+import Momentum from "../components/Momentum.astro";
+import Grove from "../components/Grove.astro";
+import MakeItYours from "../components/MakeItYours.astro";
+import Privacy from "../components/Privacy.astro";
+import Replaces from "../components/Replaces.astro";
+import Roadmap from "../components/Roadmap.astro";
+import FAQ from "../components/FAQ.astro";
+import FinalCTA from "../components/FinalCTA.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<Layout
-  title="Shuuchuu - Master Your Focus | All-in-One Productivity Workspace"
-  description="The all-in-one desktop workspace that combines tasks, habits, goal tracking, and deep focus sessions. Stop juggling apps and start achieving with Shuuchuu."
->
+<Layout>
   <Navbar />
-  <main>
+  <main id="main">
     <Hero />
-    <WhySection />
+    <ProblemSection />
+    <DayFlow />
     <FeatureDeepDive />
-    <WellnessSection />
-    <TechSection />
+    <Wellness />
+    <Momentum />
+    <Grove />
+    <MakeItYours />
+    <Privacy />
+    <Replaces />
+    <Roadmap />
+    <FAQ />
     <FinalCTA />
   </main>
   <Footer />

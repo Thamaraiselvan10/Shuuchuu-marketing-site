@@ -1,0 +1,37 @@
+---
+import Icon from "../Icon.astro";
+---
+<div class="mk"><div class="m-win" aria-hidden="true">
+  <div class="m-bar"><i></i><i></i><i></i><span>Diary</span></div>
+  <div class="m-body">
+    <div class="m-grid2">
+      <div class="m-card m-col pin">
+        <div class="m-row m-between"><span class="m-up">Locked</span><span class="m-tag g"><Icon name="lock" size={11} /> Encrypted</span></div>
+        <div class="m-row m-g2" style="justify-content:center;padding:.5em 0">{[1,1,1,0].map((f) => <span class={`pd ${f ? "f" : ""}`}></span>)}</div>
+        <span class="m-xs m-mut" style="text-align:center">PIN or recovery code</span>
+      </div>
+      <div class="m-card m-col">
+        <span class="m-up">How are you?</span>
+        <div class="m-row m-g1">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <svg class={`face ${i === 3 ? "on" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 10v.01M15 10v.01"/><path d={["M8.5 16c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5","M9 15.5h6","M9 15.2c1 .8 4 .8 6 0","M8.5 14.5c1 1.6 2.2 2.2 3.5 2.2s2.5-.6 3.5-2.2","M8 14c1 2.4 2.6 3 4 3s3-.6 4-3"][i]}/></svg>
+          ))}
+        </div>
+        <div class="m-row m-g1"><span class="m-tag p">calm</span><span class="m-tag">grateful</span></div>
+      </div>
+    </div>
+    <div class="m-card m-col">
+      <div class="m-row m-between"><span class="m-h m-md">Evening page</span><div class="stk"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.4 9.3l6-.7z" fill="var(--secondary-color)"/></svg><svg viewBox="0 0 24 24"><path d="M5 19C5 10 10 4 20 4c0 10-6 15-15 15z" fill="#2fb36a"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#f4b73c"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#f4b73c" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+      <div class="m-ln" style="--w:94%"></div><div class="m-ln" style="--w:80%"></div><div class="m-ln" style="--w:56%"></div>
+    </div>
+    <div class="m-row m-between"><div class="m-card flat m-grow m-row m-g1"><Icon name="calendar" size={14} /><span class="m-xs">On this day: one year ago</span></div><span class="m-btn"><Icon name="file" size={13} /> Export PDF journal</span></div>
+  </div>
+</div></div>
+<style is:global>
+  .pd { width: 1em; height: 1em; border-radius: 50%; border: 0.15em solid rgba(var(--ink-rgb), 0.3); }
+  .pd.f { background: var(--primary-color); border-color: var(--primary-color); }
+  .face { width: 2.1em; height: 2.1em; color: var(--text-muted); padding: 0.2em; border-radius: 50%; }
+  .face.on { color: var(--accent-text); background: rgba(var(--primary-rgb), 0.16); }
+  .stk { display: flex; gap: 0.3em; }
+  .stk svg { width: 1.7em; height: 1.7em; }
+</style>
