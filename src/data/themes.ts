@@ -1,5 +1,5 @@
 // The app's 10 real accent themes (mirrors src/data/themes.js in the desktop app).
-// Shuuchuu Ember (the app's Ember Forge colours) is the site default (first in the list; also the fallback in global.css and Layout.astro).
+// Shuuchuu Blue is the site default, as in the app (first in the list; also the fallback in global.css and Layout.astro). Changed from Ember on 2026-12-22.
 export interface Accent {
   id: string;
   name: string;
@@ -9,8 +9,8 @@ export interface Accent {
 }
 
 export const ACCENTS: Accent[] = [
-  { id: "shuuchuu-ember", name: "Shuuchuu Ember", vibe: "The warm, glowing signature", primary: "#E0572F", secondary: "#F08A5D" },
   { id: "shuuchuu", name: "Shuuchuu Blue", vibe: "The calm, focused original", primary: "#4988C4", secondary: "#569CD6" },
+  { id: "shuuchuu-ember", name: "Shuuchuu Ember", vibe: "The warm, glowing signature", primary: "#E0572F", secondary: "#F08A5D" },
   { id: "neon-rain", name: "Neon Rain", vibe: "A cyberpunk city after midnight rain", primary: "#D6336C", secondary: "#22B8CF" },
   { id: "desert-spice", name: "Desert Spice", vibe: "Dunes, dust and a distant sun", primary: "#C27C2A", secondary: "#E0A458" },
   { id: "emerald-court", name: "Emerald Court", vibe: "A quiet heist in a green-lit room", primary: "#2F9E6B", secondary: "#4CC38A" },

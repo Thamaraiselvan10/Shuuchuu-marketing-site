@@ -2,7 +2,7 @@
    SHUUCHUU LANDING PAGE - GLOBAL STYLES
    ===================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+/* Fonts are loaded from <link> tags in Layout.astro (display=swap). */
 
 /* Animatable focus-dial progress (1 = full, 0 = empty) */
 @property --p {
@@ -27,10 +27,10 @@
   --shadow-rgb: 0, 0, 0;
 
   /* Accent (overridden at runtime by the accent picker) */
-  --primary-color: #E0572F;
-  --secondary-color: #F08A5D;
-  --primary-rgb: 224, 87, 47;
-  --secondary-rgb: 240, 138, 93;
+  --primary-color: #4988C4;
+  --secondary-color: #569CD6;
+  --primary-rgb: 73, 136, 196;
+  --secondary-rgb: 86, 156, 214;
   --accent-text: var(--secondary-color);
   --accent-grad: linear-gradient(135deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 70%, var(--secondary-color)));
   --nav-hover-bg: rgba(var(--primary-rgb), 0.12);
