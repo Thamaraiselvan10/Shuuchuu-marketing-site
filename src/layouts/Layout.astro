@@ -157,13 +157,15 @@ const jsonLd = {
         }
         var theme = read("theme") === "light" ? "light" : "dark";
         applyTheme(theme);
-        applyAccent(read("accent") || "shuuchuu");
+        // "accent-v2" (2026-12-22): Shuuchuu Blue became the default, so picks saved under the old "accent" key are not read.
+        var ACCENT_KEY = "accent-v2";
+        applyAccent(read(ACCENT_KEY) || "shuuchuu");
         window.shuuchuu = {
           accents: ACCENTS,
           getAccent: function () { return d.getAttribute("data-accent") || "shuuchuu"; },
           setAccent: function (id) {
             var a = applyAccent(id);
-            write("accent", a.id);
+            write(ACCENT_KEY, a.id);
             window.dispatchEvent(new CustomEvent("accentchange", { detail: a }));
           },
           toggleTheme: function () {
